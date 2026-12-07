@@ -2,9 +2,11 @@
 
 Registro del avance del prototipo, relacionado con las actividades del cronograma del perfil (Tabla 1).
 
+Las entradas usan la numeración del cronograma vigente del perfil. Los capítulos de la tesis que se mencionan corresponden a la estructura del momento de cada entrada, ya que hoy el desarrollo del prototipo se presenta en el Capítulo 4.
+
 ## 07/11/2026: Revisión de la documentación de las herramientas HTR
 
-- **Actividad del cronograma:** Objetivo 2, actividad 1, "Revisión de la documentación de las herramientas HTR candidatas" (planificada del 25/10/2026 al 31/10/2026).
+- **Actividad del cronograma:** Objetivo 1, actividad 3, "Revisión de la documentación de las herramientas HTR candidatas" (planificada del 18/10/2026 al 31/10/2026).
 - **Qué se hizo:** Se revisó la documentación oficial de Tesseract, PaddleOCR, TrOCR, Google Cloud Vision y Azure AI Vision, y se elaboró la tabla de características de cada herramienta del Capítulo 3.
 - **Decisiones:** Tesseract se mantiene como línea base, aunque no cuenta con un modelo para escritura a mano. TrOCR requiere segmentar las líneas antes de reconocerlas, ya que no las detecta por sí mismo. Los servicios en la nube se usarían dentro de su cantidad gratuita de solicitudes.
 - **Commits:** Ninguno, actividad documental.
@@ -12,7 +14,7 @@ Registro del avance del prototipo, relacionado con las actividades del cronogram
 
 ## 07/11/2026: Estructura inicial del proyecto
 
-- **Actividad del cronograma:** Objetivo 2, actividad 2, "Prueba piloto con imágenes de código manuscrito" (planificada del 25/10/2026 al 31/10/2026), como preparación de la estructura común para comparar las herramientas.
+- **Actividad del cronograma:** Objetivo 1, actividad 4, "Prueba piloto con 39 imágenes del conjunto de datos de Islam et al. (2024), junto con al menos 20 programas en Java escritos a mano por el autor" (planificada del 18/10/2026 al 31/10/2026), como preparación de la estructura común para comparar las herramientas.
 - **Qué se hizo:** Se creó el repositorio y se organizó el proyecto en carpetas según los componentes transcriptor, corrector y evaluador, más la interfaz.
 - **Decisiones:** Las credenciales de los servicios en la nube y las imágenes de los estudiantes se excluyen del repositorio por seguridad y privacidad.
 - **Commits:** `chore: estructura inicial del proyecto`, `docs: agrega bitacora de desarrollo`, `docs: completa readme, variables de desarrollo necesarias y bitacora`
@@ -20,7 +22,7 @@ Registro del avance del prototipo, relacionado con las actividades del cronogram
 
 ## 07/11/2026: Modelos de datos y contrato de los motores
 
-- **Actividad del cronograma:** Objetivo 2, actividad 2, "Prueba piloto con imágenes de código manuscrito" (planificada del 25/10/2026 al 31/10/2026), como preparación de la estructura común para comparar las herramientas.
+- **Actividad del cronograma:** Objetivo 1, actividad 4, "Prueba piloto con 39 imágenes del conjunto de datos de Islam et al. (2024), junto con al menos 20 programas en Java escritos a mano por el autor" (planificada del 18/10/2026 al 31/10/2026), como preparación de la estructura común para comparar las herramientas.
 - **Qué se hizo:** Se definieron las clases Linea y Resultado, que representan la salida de cualquier herramienta HTR, y la clase abstracta MotorHTR, que todos los motores deben cumplir.
 - **Decisiones:** Se guarda la posición horizontal de cada línea para poder reconstruir la indentación más adelante. Se aplicó el patrón Estrategia para que todas las herramientas sean intercambiables y se puedan comparar en igualdad de condiciones.
 - **Commits:** `feat: agrega modelos de linea y resultado`, `feat: agrega contrato base de los motores HTR`, `test: agrega pruebas de los modelos y del contrato base`
@@ -28,7 +30,7 @@ Registro del avance del prototipo, relacionado con las actividades del cronogram
 
 ## 07/11/2026: Motor Tesseract
 
-- **Actividad del cronograma:** Objetivo 2, actividad 2, "Prueba piloto con imágenes de código manuscrito" (planificada del 25/10/2026 al 31/10/2026).
+- **Actividad del cronograma:** Objetivo 1, actividad 4, "Prueba piloto con 39 imágenes del conjunto de datos de Islam et al. (2024), junto con al menos 20 programas en Java escritos a mano por el autor" (planificada del 18/10/2026 al 31/10/2026).
 - **Qué se hizo:** Se integró Tesseract como primer motor, que reconoce una imagen y agrupa las palabras en líneas con su posición y su confianza.
 - **Decisiones:** Tesseract se usa como línea base de la prueba piloto. Se guarda la posición horizontal de cada línea, ya que el texto reconocido pierde la indentación del código.
 - **Commits:** `feat: agrega motor Tesseract como linea base`, `test: agrega prueba de agrupacion de lineas de Tesseract`, `fix: quitar impresion de depuracion del motor tesseract`
@@ -36,7 +38,7 @@ Registro del avance del prototipo, relacionado con las actividades del cronogram
 
 ## 07/11/2026: Script de prueba
 
-- **Actividad del cronograma:** Objetivo 2, actividad 2, "Prueba piloto con imágenes de código manuscrito" (planificada del 25/10/2026 al 31/10/2026).
+- **Actividad del cronograma:** Objetivo 1, actividad 4, "Prueba piloto con 39 imágenes del conjunto de datos de Islam et al. (2024), junto con al menos 20 programas en Java escritos a mano por el autor" (planificada del 18/10/2026 al 31/10/2026).
 - **Qué se hizo:** Se creó el script ejecucion_prueba.py, que reconoce una imagen y muestra el texto obtenido, la posición de cada línea y el tiempo empleado.
 - **Decisiones:** El script recibe la ruta de la imagen desde la terminal y avisa si la imagen no existe, para facilitar las pruebas manuales.
 - **Commits:** `feat: agrega script para probar el reconocimiento de una imagen`
@@ -44,7 +46,7 @@ Registro del avance del prototipo, relacionado con las actividades del cronogram
 
 ## 07/11/2026: Primera prueba con imágenes reales
 
-- **Actividad del cronograma:** Objetivo 2, actividad 2, "Prueba piloto con imágenes de código manuscrito" (planificada del 25/10/2026 al 31/10/2026).
+- **Actividad del cronograma:** Objetivo 1, actividad 4, "Prueba piloto con 39 imágenes del conjunto de datos de Islam et al. (2024), junto con al menos 20 programas en Java escritos a mano por el autor" (planificada del 18/10/2026 al 31/10/2026).
 - **Qué se hizo:** Se probó el motor Tesseract con dos imágenes de código manuscrito escritas sobre papel cuadriculado, una en Python y otra en Java, primero en su versión original y luego sin la cuadrícula.
 - **Decisiones:** Tesseract confunde las líneas de la cuadrícula con caracteres y no logra separar las líneas de código. Al conservar solo la tinta y eliminar la cuadrícula, el reconocimiento mejora notablemente, por lo que se incorporará una etapa de preprocesamiento antes del reconocimiento.
 - **Observaciones:** Con las imágenes limpias, Tesseract obtiene el mismo número de líneas que el código escrito, pero confunde caracteres parecidos, como el 0 con la O y el 1 con una barra vertical, y palabras reservadas, como range reconocida como mange y print como priot. La posición horizontal de la línea indentada es claramente mayor, 145 frente a valores entre 45 y 54 en Python, y 294 frente a valores entre 91 y 125 en Java, lo que permitirá reconstruir la indentación. En Java se pierden más símbolos, como los punto y coma y la llave de cierre.
@@ -53,7 +55,7 @@ Registro del avance del prototipo, relacionado con las actividades del cronogram
 
 ## 07/11/2026: Análisis de requerimientos
 
-- **Actividad del cronograma:** Etapa de análisis del ciclo en cascada, previa al diseño de la arquitectura del Objetivo 3.
+- **Actividad del cronograma:** Etapa de análisis del ciclo en cascada, previa al diseño de la arquitectura del Objetivo 2.
 - **Qué se hizo:** Se identificaron 12 requerimientos funcionales y 7 no funcionales del prototipo, documentados en el Capítulo 3.
 - **Decisiones:** Los requerimientos se redactaron según la norma ISO/IEC/IEEE 29148 y los no funcionales se clasificaron según las características de calidad de la norma ISO/IEC 25010.
 - **Commits:** Ninguno, actividad documental.
@@ -61,7 +63,7 @@ Registro del avance del prototipo, relacionado con las actividades del cronogram
 
 ## 07/11/2026: Registro de motores y servicio del transcriptor
 
-- **Actividad del cronograma:** Objetivo 2, actividad 2, "Prueba piloto con imágenes de código manuscrito" (planificada del 25/10/2026 al 31/10/2026), como preparación para ejecutar todas las herramientas desde un mismo punto.
+- **Actividad del cronograma:** Objetivo 1, actividad 4, "Prueba piloto con 39 imágenes del conjunto de datos de Islam et al. (2024), junto con al menos 20 programas en Java escritos a mano por el autor" (planificada del 18/10/2026 al 31/10/2026), como preparación para ejecutar todas las herramientas desde un mismo punto.
 - **Qué se hizo:** Se creó un registro con los motores HTR disponibles y un servicio que recibe una imagen y el nombre del motor, revisa que ambos sean válidos y devuelve el resultado del reconocimiento.
 - **Decisiones:** Se aplicó el patrón Fachada para que la interfaz y el script de la prueba piloto usen un solo punto de entrada, sin depender de cada motor. Para agregar una herramienta nueva solo se registra su clase. Las pruebas usan motores simulados para no depender de las herramientas instaladas.
 - **Commits:** `feat: agrega registro de motores HTR`, `feat: agrega servicio del transcriptor`, `test: agrega pruebas del servicio del transcriptor`
@@ -69,7 +71,7 @@ Registro del avance del prototipo, relacionado con las actividades del cronogram
 
 ## 08/11/2026: Preprocesamiento de las imágenes
 
-- **Actividad del cronograma:** Objetivo 2, actividad 2, "Prueba piloto con imágenes de código manuscrito" (planificada del 25/10/2026 al 31/10/2026), y Objetivo 3, actividad 2, "Programación de la lógica de transcripción" (planificada del 01/11/2026 al 14/11/2026).
+- **Actividad del cronograma:** Objetivo 1, actividad 4, "Prueba piloto con 39 imágenes del conjunto de datos de Islam et al. (2024), junto con al menos 20 programas en Java escritos a mano por el autor" (planificada del 18/10/2026 al 31/10/2026), y Objetivo 2, actividad 2, "Programación de la lógica de preprocesamiento y segmentación de las imágenes" (planificada del 01/11/2026 al 06/12/2026).
 - **Qué se hizo:** Se implementó la etapa de preprocesamiento, que binariza la imagen conservando la tinta negra y azul, elimina la cuadrícula del papel y reduce el ruido con un filtro de mediana. El servicio del transcriptor aplica esta etapa antes de entregar la imagen a cualquier motor.
 - **Decisiones:** Un píxel se considera tinta si su nivel de gris es menor a 110, o si su componente azul supera al rojo en más de 35 con un gris menor a 160. El preprocesamiento puede desactivarse para comparar los resultados con y sin limpieza en la prueba piloto.
 - **Observaciones:** Con las fotos originales en papel cuadriculado, la limpieza automática produjo el mismo resultado que la limpieza manual, con las mismas posiciones de línea. En Python, la palabra range fue reconocida correctamente, aunque el cero se reconoció como © y la i como ji.
@@ -78,16 +80,16 @@ Registro del avance del prototipo, relacionado con las actividades del cronogram
 
 ## 08/11/2026: Métricas CER y WER
 
-- **Actividad del cronograma:** Objetivo 2, actividad 2, "Prueba piloto con imágenes de código manuscrito" (planificada del 25/10/2026 al 31/10/2026), como preparación para comparar las herramientas.
+- **Actividad del cronograma:** Objetivo 1, actividad 4, "Prueba piloto con 39 imágenes del conjunto de datos de Islam et al. (2024), junto con al menos 20 programas en Java escritos a mano por el autor" (planificada del 18/10/2026 al 31/10/2026), como preparación para comparar las herramientas.
 - **Qué se hizo:** Se implementó la distancia de Levenshtein y, a partir de ella, la tasa de error de caracteres (CER) y la tasa de error de palabras (WER), según las fórmulas del Capítulo 2.
-- **Decisiones:** La distancia recibe secuencias, por lo que la misma función compara caracteres para el CER y palabras para el WER. Se ubicó en el componente evaluador para reutilizarla en el Objetivo 5. Si la referencia está vacía se lanza un error, para no dividir entre cero.
+- **Decisiones:** La distancia recibe secuencias, por lo que la misma función compara caracteres para el CER y palabras para el WER. Se ubicó en el componente evaluador para reutilizarla en el Objetivo 4. Si la referencia está vacía se lanza un error, para no dividir entre cero.
 - **Observaciones:** Con la imagen de Python sin cuadrícula se obtuvo un CER de 0.26 y un WER de 0.91. El WER es mucho mayor porque una palabra cuenta como error aunque tenga un solo carácter distinto.
 - **Commits:** `feat: agrega calculo de distancia de Levenshtein, CER y WER`, `test: agrega pruebas de las metricas`, `fix: Ajuste de metrica en evaluador`
 - **Pendiente:** Motor PaddleOCR.
 
 ## 08/11/2026: Motor PaddleOCR
 
-- **Actividad del cronograma:** Objetivo 2, actividad 2, "Prueba piloto con imágenes de código manuscrito" (planificada del 25/10/2026 al 31/10/2026).
+- **Actividad del cronograma:** Objetivo 1, actividad 4, "Prueba piloto con 39 imágenes del conjunto de datos de Islam et al. (2024), junto con al menos 20 programas en Java escritos a mano por el autor" (planificada del 18/10/2026 al 31/10/2026).
 - **Qué se hizo:** Se integró PaddleOCR como segundo motor, registrándolo sin modificar el servicio. Como PaddleOCR detecta fragmentos de texto, se agrupan los que están a la misma altura para formar líneas completas de código.
 - **Decisiones:** El modelo se carga una sola vez y se reutiliza, y el tiempo de reconocimiento se mide sin incluir esa carga. La confianza se convierte a la escala de 0 a 100 para compararla con Tesseract.
 - **Problemas:** PaddlePaddle 3.3.1 falla en Windows sin tarjeta gráfica con el error `ConvertPirAttribute2RuntimeAttribute not support`, causado por la librería de aceleración oneDNN. Se resolvió desactivándola con `enable_mkldnn=False`.
@@ -97,7 +99,7 @@ Registro del avance del prototipo, relacionado con las actividades del cronogram
 
 ## 11/11/2026: Exclusión de Google Cloud Vision
 
-- **Actividad del cronograma:** Objetivo 2, actividad 2, "Prueba piloto con imágenes de código manuscrito" (planificada del 25/10/2026 al 31/10/2026).
+- **Actividad del cronograma:** Objetivo 1, actividad 4, "Prueba piloto con 39 imágenes del conjunto de datos de Islam et al. (2024), junto con al menos 20 programas en Java escritos a mano por el autor" (planificada del 18/10/2026 al 31/10/2026).
 - **Qué se hizo:** Se intentó activar la prueba gratuita de Google Cloud para usar Cloud Vision.
 - **Problemas:** Para cuentas registradas en Bolivia, Google Cloud exige un prepago de 30 USD antes de activar la prueba gratuita y sus créditos.
 - **Decisiones:** Google Cloud Vision no se incluye en la prueba piloto por no cumplir el criterio de disponibilidad. Se conserva una captura del aviso como evidencia.
@@ -106,7 +108,7 @@ Registro del avance del prototipo, relacionado con las actividades del cronogram
 
 ## 11/11/2026: Exclusión de Azure AI Vision
 
-- **Actividad del cronograma:** Objetivo 2, actividad 2, "Prueba piloto con imágenes de código manuscrito" (planificada del 25/10/2026 al 31/10/2026).
+- **Actividad del cronograma:** Objetivo 1, actividad 4, "Prueba piloto con 39 imágenes del conjunto de datos de Islam et al. (2024), junto con al menos 20 programas en Java escritos a mano por el autor" (planificada del 18/10/2026 al 31/10/2026).
 - **Qué se hizo:** Se intentó activar Azure AI Vision mediante Azure for Students y mediante una cuenta gratuita.
 - **Problemas:** Azure for Students no reconoció el dominio del correo institucional de la UMSS. La verificación académica manual tampoco fue posible, porque la Universidad Mayor de San Simón no figura en la lista de instituciones de Microsoft y el formulario no permite ingresarla. Al intentar crear una cuenta gratuita, Microsoft bloqueó el acceso por no poder validar la cuenta.
 - **Decisiones:** Azure AI Vision no se incluye en la prueba piloto por no cumplir el criterio de disponibilidad. Con la exclusión de ambos servicios en la nube, la piloto se realiza con Tesseract como línea base, PaddleOCR y TrOCR, todas de código abierto. Gracias al registro de motores, un servicio en la nube puede integrarse más adelante si se obtiene acceso. Se conservan capturas de los mensajes como evidencia.
@@ -115,7 +117,7 @@ Registro del avance del prototipo, relacionado con las actividades del cronogram
 
 ## 11/11/2026 - 12/11/2026: Motor TrOCR y segmentación de líneas
 
-- **Actividad del cronograma:** Objetivo 2, actividad 2, "Prueba piloto con imágenes de código manuscrito" (planificada del 25/10/2026 al 31/10/2026).
+- **Actividad del cronograma:** Objetivo 1, actividad 4, "Prueba piloto con 39 imágenes del conjunto de datos de Islam et al. (2024), junto con al menos 20 programas en Java escritos a mano por el autor" (planificada del 18/10/2026 al 31/10/2026).
 - **Qué se hizo:** Se integró TrOCR con el modelo microsoft/trocr-base-handwritten, ajustado con IAM. Como TrOCR solo reconoce una línea por imagen, se implementó una segmentación de líneas por proyección horizontal, que cuenta la tinta de cada fila de píxeles.
 - **Problemas:**
   - La primera descarga del modelo, de 1.33 GB, falló por falta de espacio en el disco y se liberó espacio.
@@ -133,7 +135,7 @@ Registro del avance del prototipo, relacionado con las actividades del cronogram
 
 ## 11/11/2026 - 15/11/2026: Estilo y legibilidad del código
 
-- **Actividad del cronograma:** Objetivo 3, actividad 2, "Programación de la lógica de transcripción" (planificada del 01/11/2026 al 14/11/2026).
+- **Actividad del cronograma:** Objetivo 2, actividad 3, "Programación de la lógica de transcripción" (planificada del 01/11/2026 al 06/12/2026).
 - **Qué se hizo:** Se reescribió el motor PaddleOCR con estructuras básicas y funciones pequeñas con nombre, y se aplicó la guía de estilo PEP 8 a todo el proyecto con la herramienta Ruff, tanto en el formato como en el orden de los imports.
 - **Decisiones:** Se prioriza la legibilidad sobre la brevedad, para que cada función pueda explicarse línea por línea. Se quitaron las anotaciones de tipo en los valores de retorno. Los imports que solo comprueban si una librería está instalada se marcan con `# noqa: F401`, porque son intencionales.
 - **Commits:** `fix: ajuste de codigo`, `style: corrige comentarios y formato segun PEP 8`, `style: aplica formato PEP 8 con ruff`, `refactor: segmentacion final, pruebas y ajustes de estilo con ruff`
@@ -141,7 +143,7 @@ Registro del avance del prototipo, relacionado con las actividades del cronogram
 
 ## 12/11/2026: Documentación de la implementación del transcriptor
 
-- **Actividad del cronograma:** Objetivo 3, actividad 2, "Programación de la lógica de transcripción" (planificada del 01/11/2026 al 14/11/2026).
+- **Actividad del cronograma:** Objetivo 2, actividad 3, "Programación de la lógica de transcripción" (planificada del 01/11/2026 al 06/12/2026).
 - **Qué se hizo:** Se documentó en el Capítulo 3 la implementación del componente transcriptor, con el preprocesamiento, la integración de las herramientas y la segmentación de líneas, y se agregó la exclusión de los servicios en la nube a la prueba piloto.
 - **Decisiones:** Se definieron las condiciones de captura de las imágenes, de frente, con iluminación uniforme, tinta negra o azul y una sola hoja por imagen, ya que el proyecto trata sobre el reconocimiento del código y no sobre el tratamiento de imágenes. Por ello no se implementa la corrección de inclinación, y estas mismas condiciones se aplicarán en la captura de la muestra.
 - **Commits:** Ninguno, actividad documental.
@@ -149,7 +151,7 @@ Registro del avance del prototipo, relacionado con las actividades del cronogram
 
 ## 15/11/2026: Script de figuras y uniformidad del código
 
-- **Actividad del cronograma:** Objetivo 3, actividad 2, "Programación de la lógica de transcripción" (planificada del 01/11/2026 al 14/11/2026).
+- **Actividad del cronograma:** Objetivo 2, actividad 3, "Programación de la lógica de transcripción" (planificada del 01/11/2026 al 06/12/2026).
 - **Qué se hizo:** Se creó el script figuras.py, que genera las Figuras 3 y 4 del Capítulo 3 a partir de las imágenes de prueba, usando las mismas funciones de preprocesamiento y segmentación del prototipo. Se agregó la configuración de Ruff al repositorio y se unificó el estilo del código.
 - **Decisiones:** Las figuras se generan con código para que puedan reproducirse y verificarse. Las funciones que realizan una acción se nombran con verbos y las que calculan un valor se nombran según el valor que devuelven, por lo que se renombraron cinco funciones. Se quitaron todas las anotaciones de tipo para mantener un mismo criterio en todo el proyecto. Se aceptan las comas finales que agrega Ruff al dividir una expresión en varias líneas.
 - **Commits:** `chore: agrega configuracion de ruff`, `feat: agrega script que genera las figuras de la segmentacion`, `refactor: nombra funciones segun su accion y quita anotaciones de tipo`
@@ -157,7 +159,7 @@ Registro del avance del prototipo, relacionado con las actividades del cronogram
 
 ## 15/11/2026: Conflicto entre PaddlePaddle y PyTorch
 
-- **Actividad del cronograma:** Objetivo 2, actividad 2, "Prueba piloto con imágenes de código manuscrito" (planificada del 25/10/2026 al 31/10/2026).
+- **Actividad del cronograma:** Objetivo 1, actividad 4, "Prueba piloto con 39 imágenes del conjunto de datos de Islam et al. (2024), junto con al menos 20 programas en Java escritos a mano por el autor" (planificada del 18/10/2026 al 31/10/2026).
 - **Qué se hizo:** Al volver a ejecutar PaddleOCR después de instalar PyTorch para TrOCR, el motor dejó de funcionar.
 - **Problemas:** PaddleOCR carga la librería modelscope, que a su vez carga PyTorch. En Windows, cuando PaddlePaddle se carga primero, PyTorch falla al cargar sus librerías con el error `WinError 127` en `shm.dll`.
 - **Decisiones:** Se comprobó que el error solo ocurre cuando PaddlePaddle se carga antes que PyTorch. Se agregó al motor PaddleOCR una función que carga PyTorch primero, si está instalado, antes de cargar PaddlePaddle. Si PyTorch no está instalado, el motor funciona igual. Con el ajuste, PaddleOCR y TrOCR funcionan en el mismo entorno. PaddleOCR reconoció la imagen de Python en 15 segundos y TrOCR en 13.
@@ -166,7 +168,7 @@ Registro del avance del prototipo, relacionado con las actividades del cronogram
 
 ## 15/11/2026: Dataset y script de la prueba piloto
 
-- **Actividad del cronograma:** Objetivo 2, actividad 2, "Prueba piloto con imágenes de código manuscrito" (planificada del 25/10/2026 al 31/10/2026).
+- **Actividad del cronograma:** Objetivo 1, actividad 4, "Prueba piloto con 39 imágenes del conjunto de datos de Islam et al. (2024), junto con al menos 20 programas en Java escritos a mano por el autor" (planificada del 18/10/2026 al 31/10/2026).
 - **Qué se hizo:** Se buscó un conjunto de datos público de código manuscrito y se encontró el de Islam et al. (2024), con 55 imágenes de código Python escrito por estudiantes, el texto de referencia de cada una y la salida de Google Cloud Vision y Azure. Se eligieron 19 imágenes y se creó el script piloto.py, que ejecuta Tesseract, PaddleOCR y TrOCR sobre cada imagen, sin limpieza y con limpieza, y guarda el CER, el WER y el tiempo en un archivo CSV.
 - **Decisiones:** Se eligieron solo las imágenes que cumplen las condiciones de captura del prototipo, descartando las hojas rayadas, las fotos giradas o lejanas, las que tienen sombras fuertes o luz de color, y las que tienen texto impreso al reverso. Una imagen que venía girada según los datos de la cámara se guardó derecha. Antes de calcular las métricas se quitan la indentación y las líneas vacías, porque las herramientas HTR no devuelven la indentación, que la reconstruye después el corrector. Las salidas de Google y Azure del dataset se usan como referencia, ya que esos servicios no pudieron habilitarse. Como el dataset no tiene Java, las imágenes de Java se escribirán a mano.
 - **Commits:** `feat: agrega script de la prueba piloto`
@@ -174,17 +176,138 @@ Registro del avance del prototipo, relacionado con las actividades del cronogram
 
 ## 15/11/2026 - 16/11/2026: Diseño de la arquitectura con el modelo C4
 
-- **Actividad del cronograma:** Objetivo 3, actividad 1, "Diseño de la arquitectura del componente transcriptor" (planificada del 01/11/2026 al 14/11/2026).
+- **Actividad del cronograma:** Objetivo 2, actividad 1, "Diseño de la arquitectura del prototipo con el modelo C4" (planificada del 01/11/2026 al 06/12/2026).
 - **Qué se hizo:** Se elaboró en Miro el modelo C4 del prototipo con sus cuatro niveles. El diagrama de contexto muestra al docente, el prototipo, Tesseract OCR y los repositorios de modelos preentrenados. El diagrama de contenedores separa la aplicación web en Streamlit, la base de datos SQLite y los modelos locales. El diagrama de componentes muestra la interfaz, el servicio de transcripción, los tres motores, el preprocesamiento, la segmentación, el corrector y el evaluador. El diagrama de código corresponde al componente transcriptor.
-- **Decisiones:** El diagrama de código se hizo solo para el transcriptor, porque es el único componente programado hasta ahora. Se hará también para el corrector y para el evaluador, este último porque el cronograma lo pide en el Objetivo 5. Los módulos de Python sin clases se marcaron con el estereotipo «module», y la herencia de los motores con «extends». El diagrama de código se revisó contra el código del repositorio para que coincidan los nombres, los atributos y los métodos.
+- **Decisiones:** El diagrama de código se hizo solo para el transcriptor, porque es el único componente programado hasta ahora. Se hará también para el corrector y para el evaluador cuando estén programados. Los módulos de Python sin clases se marcaron con el estereotipo «module», y la herencia de los motores con «extends». El diagrama de código se revisó contra el código del repositorio para que coincidan los nombres, los atributos y los métodos.
 - **Commits:** Ninguno, actividad de diseño.
 - **Pendiente:** Documentar la arquitectura en el Capítulo 3.
 
 ## 16/11/2026: Caída de PaddleOCR con imágenes grandes
 
-- **Actividad del cronograma:** Objetivo 2, actividad 2, "Prueba piloto con imágenes de código manuscrito" (planificada del 25/10/2026 al 31/10/2026).
+- **Actividad del cronograma:** Objetivo 1, actividad 4, "Prueba piloto con 39 imágenes del conjunto de datos de Islam et al. (2024), junto con al menos 20 programas en Java escritos a mano por el autor" (planificada del 18/10/2026 al 31/10/2026).
 - **Qué se hizo:** Al ejecutar la prueba piloto, el programa se cerró sin mostrar ningún error al reconocer con PaddleOCR la imagen limpia de py-04, que mide 3024 x 4032 píxeles. Se perdieron los resultados, porque el script guardaba el archivo CSV recién al final.
 - **Problemas:** El código de salida fue -1073741819, que corresponde a un error de acceso a memoria dentro de PaddlePaddle. Al ejecutar la misma imagen por separado sí funcionó, pero tardó 759 segundos, muy por encima del límite de 60 segundos del requerimiento RNF01.
 - **Decisiones:** Se agregó al preprocesamiento la función reducir, que achica la imagen cuando su lado mayor supera los 2000 píxeles, conservando su proporción. El servicio la aplica siempre, con limpieza o sin ella. Además, el script de la prueba piloto ahora guarda cada resultado apenas se calcula y, si se interrumpe, continúa desde donde quedó. Se agregaron dos pruebas unitarias para la reducción, con lo que el proyecto tiene 25 pruebas.
 - **Commits:** `fix: reduce las imagenes grandes antes del reconocimiento`
 - **Pendiente:** Resultados de la prueba piloto e imágenes de Java.
+
+## 16/11/2026: Interfaz de carga de imágenes
+
+- **Actividad del cronograma:** Objetivo 2, actividad 4, "Programación de la interfaz de carga de imágenes" (planificada del 01/11/2026 al 06/12/2026).
+- **Qué se hizo:** Se creó la interfaz en Streamlit, organizada en las pestañas Reconocer, Corregir, Evaluar e Historial, de las cuales se implementó la pestaña Reconocer, donde el usuario carga una imagen JPG o PNG, elige la herramienta, el lenguaje y si desea limpiar la imagen, para luego ver el texto reconocido junto a la imagen, con el número de líneas, el tiempo y la posición de cada línea.
+- **Decisiones:** La lista de herramientas muestra solo las disponibles y avisa el motivo cuando alguna no lo está, cumpliendo el requerimiento RNF03. Los textos de la interfaz se muestran en español, aunque algunos textos internos de Streamlit, como el botón Upload, no se pueden traducir. PaddleOCR se usa con el modelo small y un límite de 960 píxeles, ya que el modelo medium tardaba demasiado en un computador sin tarjeta gráfica, quedando además como herramienta predeterminada.
+- **Commits:** `feat: agrega interfaz de carga de imagenes en streamlit`, `style: muestra en espanol los formatos permitidos del cargador`, `perf: usa el modelo small de paddleocr con limite de 960 pixeles`, `feat: elige paddleocr como herramienta predeterminada en la interfaz`
+- **Pendiente:** Resultados de la prueba piloto.
+
+## 17/11/2026: Resultados de la prueba piloto
+
+- **Actividad del cronograma:** Objetivo 1, actividades 4 y 5, "Prueba piloto con 39 imágenes del conjunto de datos de Islam et al. (2024), junto con al menos 20 programas en Java escritos a mano por el autor" y "Selección de las herramientas HTR según precisión, disponibilidad y compatibilidad" (planificadas del 18/10/2026 al 31/10/2026).
+- **Qué se hizo:** Se ejecutó piloto.py sobre las 19 imágenes de Python elegidas, con Tesseract, PaddleOCR y TrOCR, sin limpieza y con limpieza.
+- **Observaciones:** PaddleOCR obtuvo el menor CER entre las herramientas locales, con 0,169 sin limpieza, con un tiempo medio de 7 segundos y un máximo de 12,8 segundos. Tesseract tuvo el CER más alto, aunque fue la única que mejoró con la limpieza, de 0,631 a 0,563. TrOCR agregó palabras que no estaban en el código en 16 de las 19 imágenes, con un tiempo medio de 97 segundos, superando los 60 segundos del requerimiento RNF01 en 13 imágenes. La limpieza empeoró a PaddleOCR y TrOCR, porque las imágenes del dataset no tienen cuadrícula.
+- **Decisiones:** PaddleOCR queda como herramienta predeterminada, Tesseract como línea base y TrOCR como opción del usuario. El CER se toma como métrica principal, ya que el WER resulta muy estricto con el código, donde un espacio de más cambia una palabra completa.
+- **Commits:** Ninguno, ejecución del script de la prueba piloto.
+- **Pendiente:** Programar el componente corrector y escribir los programas en Java.
+
+## 20/11/2026: Vocabulario de Java y Python
+
+- **Actividad del cronograma:** Objetivo 3, actividad 1, "Elaboración de la lista de palabras clave, operadores y símbolos de Java y Python" (planificada del 07/12/2026 al 20/12/2026), adelantada.
+- **Qué se hizo:** Se creó el módulo vocabulario.py con cuatro listas por lenguaje, que son las palabras reservadas, las funciones comunes, los operadores y los símbolos, junto con la función palabras_conocidas, que junta las palabras reservadas con las funciones comunes del lenguaje elegido.
+- **Decisiones:** Las palabras reservadas se tomaron de la documentación oficial de cada lenguaje, 35 en Python y 53 en Java, contando true, false y null. Las funciones comunes, como print, range o println, se guardan aparte porque no las define el lenguaje, aunque aparecen en casi todos los ejercicios. Una prueba compara la lista de Python con el módulo keyword del propio lenguaje.
+- **Commits:** `feat: agrega vocabulario de java y python para el corrector`
+- **Pendiente:** Corrección de las palabras.
+
+## 21/11/2026 - 23/11/2026: Corrección léxica
+
+- **Actividad del cronograma:** Objetivo 3, actividad 2, "Programación de la lógica de comparación y corrección" (planificada del 07/12/2026 al 20/12/2026), adelantada.
+- **Qué se hizo:** Se creó el módulo lexico.py, que compara cada palabra reconocida con el vocabulario mediante la distancia de Levenshtein con intercambio de letras vecinas, une los operadores separados, como = = en lugar de ==, además de quitar los espacios de más junto a los signos.
+- **Problemas:**
+  - El corrector cambiaba las variables del estudiante por palabras del vocabulario, como suma por sum.
+  - También corregía el texto entre comillas, los comentarios y los docstrings, cambiando lo que el estudiante escribió fuera del código.
+  - Nombres como nota1 y nota2 se unían en uno solo, por estar a distancia uno.
+- **Decisiones:**
+  - Antes de corregir se reúnen los nombres que define el estudiante, como los que siguen a def o for, los que reciben una asignación y los que se repiten, comparando primero con ellos.
+  - El límite de distancia es de uno hasta cinco letras y de dos en las más largas, sin corregir las palabras de menos de tres letras ni los empates.
+  - Solo se corrigen las partes de código de cada línea, dejando las comillas, los comentarios y las líneas que parecen una oración.
+  - Los nombres que solo difieren en el número final se respetan.
+- **Commits:** `feat: agrega correccion lexica por distancia de levenshtein`
+- **Pendiente:** Reconstrucción de la indentación.
+
+## 23/11/2026: Reconstrucción de la indentación
+
+- **Actividad del cronograma:** Objetivo 3, actividad 3, "Programación de la lógica de reconstrucción de la indentación" (planificada del 07/12/2026 al 20/12/2026), adelantada.
+- **Qué se hizo:** Se creó el módulo indentacion.py, que asigna el nivel de cada línea a partir de su posición horizontal, junto con el módulo servicio.py del corrector, que primero indenta y luego corrige el texto. Se agregó el script probar_corrector.py para ver el resultado de una imagen desde la terminal.
+- **Decisiones:** Se abre un nivel cuando la línea empieza claramente más a la derecha o cuando la anterior termina en dos puntos en Python o en llave en Java, mientras que se cierran niveles cuando empieza más a la izquierda. La tolerancia es la mitad de la separación típica entre líneas, para adaptarse al tamaño de la letra. En Java, la llave de cierre baja un nivel. Cada nivel se escribe con cuatro espacios.
+- **Commits:** `feat: agrega reconstruccion de la indentacion y servicio del corrector`
+- **Pendiente:** Pestaña Corregir de la interfaz.
+
+## 23/11/2026: Orientación de las fotos
+
+- **Actividad del cronograma:** Objetivo 2, actividad 2, "Programación de la lógica de preprocesamiento y segmentación de las imágenes" (planificada del 01/11/2026 al 06/12/2026).
+- **Qué se hizo:** Se agregó la función orientar, que endereza la foto según la orientación que guarda el celular en sus datos, antes de reducirla.
+- **Problemas:** Algunas fotos tomadas con el celular se reconocían giradas, porque la imagen se guarda acostada y solo un dato interno indica cómo mostrarla.
+- **Commits:** `feat: corrige orientacion, iluminacion e inclinacion de las fotos`
+- **Pendiente:** Pestaña Corregir de la interfaz.
+
+## 25/11/2026: Pestaña Corregir
+
+- **Actividad del cronograma:** Objetivo 3, actividad 4, "Programación de la interfaz de corrección" (planificada del 07/12/2026 al 20/12/2026), adelantada.
+- **Qué se hizo:** Se implementó la pestaña Corregir, que muestra el código tal como se reconoció junto a su versión corregida e indentada, con el número de líneas corregidas y dudosas, una tabla de los cambios y un cuadro editable para descargar el código final. Se creó el módulo resaltado.py, que marca en verde las palabras que cambió el corrector y en amarillo las líneas reconocidas con menos del 80 % de confianza.
+- **Decisiones:** La confianza se marca por línea y no por palabra, porque PaddleOCR la entrega por línea. El código corregido se guarda en la sesión, por lo que no se pierde al cambiar de pestaña.
+- **Commits:** `feat: agrega pestana corregir con resaltado de cambios`
+- **Pendiente:** Recolección de PROGRAEDUCA 2026.
+
+## 27/11/2026: Recolección de código manuscrito en PROGRAEDUCA 2026
+
+- **Actividad del cronograma:** Objetivo 2, actividad 5, "Recolección de código manuscrito durante el evento PROGRAEDUCA 2026" (planificada del 01/11/2026 al 06/12/2026).
+- **Qué se hizo:** Durante el evento, en el Edificio MEMI de la UMSS, los estudiantes copiaron a mano un programa en Java y otro en Python, de ocho programas por lenguaje, siguiendo el protocolo de recolección, con hojas de respuesta sin nombre donde cada uno marcó su consentimiento.
+- **Decisiones:** Cada participante recibió un código de la tabla de asignación, de modo que los programas quedaran repartidos en partes casi iguales. Los programas 7 y 8 tienen errores puestos a propósito, para contar cuántos esconde el corrector.
+- **Commits:** Ninguno, actividad de recolección.
+- **Pendiente:** Fotografiar las hojas y digitar el texto de referencia de cada una.
+
+## 28/11/2026 - 29/11/2026: Corrección de iluminación e inclinación
+
+- **Actividad del cronograma:** Objetivo 2, actividad 6, "Ajuste del preprocesamiento con las imágenes recolectadas" (planificada del 01/11/2026 al 06/12/2026).
+- **Qué se hizo:** Se agregaron al preprocesamiento las funciones iluminar, que divide la imagen entre su fondo estimado para emparejar la luz, junto con enderezar, que busca el ángulo entre -5 y 5 grados en el que las filas de tinta quedan más marcadas. El servicio ahora prepara cada imagen con orientar, reducir, iluminar y enderezar.
+- **Problemas:** Aplicadas siempre, ambas correcciones empeoraron el CER medio de PaddleOCR en las 39 imágenes de Python, de 0,191 a 0,197, porque alteraban imágenes que ya estaban bien.
+- **Decisiones:** Las correcciones se aplican solo cuando hacen falta. La iluminación se corrige cuando el fondo más claro es al menos 1,2 veces el más oscuro, mientras que la inclinación se corrige cuando el ángulo es de al menos un grado y mejora el contraste de las filas al menos 1,2 veces. Con esto, el CER medio bajó a 0,184, mejorando 11 imágenes y empeorando 8. Esto revierte la decisión del 12/11/2026 de no corregir la inclinación, ya que la nueva prueba piloto incluye fotos giradas o con sombras. El proyecto llegó a 62 pruebas.
+- **Commits:** Incluido en `feat: corrige orientacion, iluminacion e inclinacion de las fotos`.
+- **Pendiente:** Ajustar estos umbrales con las imágenes de PROGRAEDUCA 2026.
+
+## 29/11/2026: Título y ejes de las figuras
+
+- **Actividad del cronograma:** Objetivo 2, actividad 2, "Programación de la lógica de preprocesamiento y segmentación de las imágenes" (planificada del 01/11/2026 al 06/12/2026).
+- **Qué se hizo:** Se agregó un título a la figura de tinta por fila, junto con la descripción de lo que mide cada eje y su unidad.
+- **Decisiones:** Todos los gráficos del proyecto llevarán título, junto con el eje X y el eje Y indicando lo que miden.
+- **Commits:** `style: agrega titulo y ejes a la figura de tinta por fila`
+- **Pendiente:** Nueva prueba piloto.
+
+## 03/12/2026: Palabras pegadas y resaltado de espacios
+
+- **Actividad del cronograma:** Objetivo 3, actividades 2 y 4, "Programación de la lógica de comparación y corrección" y "Programación de la interfaz de corrección" (planificadas del 07/12/2026 al 20/12/2026), adelantadas.
+- **Qué se hizo:** Al aplicar el corrector sobre las 39 imágenes de Python se revisaron las líneas que cambiaba.
+- **Problemas:**
+  - Cuando PaddleOCR junta una palabra reservada con el nombre que sigue, como fori en lugar de for i, el corrector la cambiaba por for y se perdía la variable, como en py-17 y py-25.
+  - En la pestaña Corregir, las líneas donde solo se quitaron espacios, como print (x) corregido a print(x), no mostraban ninguna marca verde.
+- **Decisiones:**
+  - Se agregó la función separar_pegada, que separa una palabra reservada del nombre que la sigue cuando ese nombre es una variable del estudiante, una función común o una sola letra. La letra suelta solo se separa si la palabra siguiente es reservada, ya que en py-27 fort wored terminaba como for t wored.
+  - El resaltado ahora marca la pieza que quedó junto a lo que se quitó, como el paréntesis.
+- **Observaciones:** Con PaddleOCR en las 39 imágenes, el CER medio sin corrector es de 0,184, mientras que con el corrector baja a 0,158. Se encontró además que una variable que aparece una sola vez, como lista, se cambia por list, lo que queda registrado como limitación. El proyecto llegó a 66 pruebas.
+- **Commits:** Incluidos en `feat: agrega correccion lexica por distancia de levenshtein` y `feat: agrega pestana corregir con resaltado de cambios`.
+- **Pendiente:** Nueva prueba piloto con las 39 imágenes de Python y los 20 programas en Java.
+
+## 03/12/2026: Observaciones del tutor
+
+- **Actividad del cronograma:** Documentación del perfil y de la tesis.
+- **Qué se hizo:** Se aplicaron las observaciones del tutor al perfil y a la tesis, junto con el protocolo de la prueba del tiempo de revisión.
+- **Decisiones:** Los servicios en la nube quedan fuera del alcance. Se usa ajuste del preprocesamiento en lugar de afinamiento, porque no se entrena ningún modelo. El ciclo es en cascada con una etapa de ajuste. Solo el primer momento es una prueba piloto, mientras que PROGRAEDUCA 2026 es la etapa de ajuste y los cursos de verano la evaluación final en condiciones reales. La hoja de registro de la prueba de tiempo incluye la nota de cada examen, para comparar la nota en papel con la nota con el prototipo.
+- **Commits:** Ninguno, actividad documental.
+- **Pendiente:** Publicar la encuesta a docentes.
+
+## 06/12/2026: Revisión del código y subida al repositorio
+
+- **Actividad del cronograma:** Objetivo 2, actividad 6, "Ajuste del preprocesamiento con las imágenes recolectadas" (planificada del 01/11/2026 al 06/12/2026).
+- **Qué se hizo:** Antes de subir el avance se revisó todo el código, se agregó un comentario breve a cada función, se reemplazaron los números sueltos del preprocesamiento por constantes con nombre, como LADO_MAXIMO o GRIS_TINTA, y se quitaron las líneas de depuración y la configuración antigua de PaddleOCR que estaban comentadas.
+- **Decisiones:** Como el avance desde el 16/11/2026 no se había subido, cada commit agrupa la versión final de los archivos de una funcionalidad, por lo que algunas entradas anteriores indican el commit en el que quedaron incluidas.
+- **Observaciones:** Las 66 pruebas pasan, junto con la revisión de estilo de Ruff.
+- **Commits:** `refactor: comenta las funciones y quita codigo de depuracion`, `docs: actualiza bitacora`
+- **Pendiente:** Nueva prueba piloto con las 39 imágenes de Python y los 20 programas en Java.
