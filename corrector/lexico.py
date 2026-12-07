@@ -13,6 +13,14 @@ COMENTARIO = {"python": "#", "java": "//"}
 ASIGNACION = re.compile(r"([A-Za-z_][A-Za-z0-9_]*)\s*=(?!=)")
 SIGNOS_DE_CODIGO = "()[]{}=:;"
 
+PLANTILLAS = {
+    "python": ['if __name__ == "__main__":'],
+    "java": [
+        "public static void main(String[] args) {",
+        "public static void main(String args[]) {",
+    ],
+}
+
 PEGADAS = {
     "python": set("def for if elif while return import class in".split()),
     "java": set(
@@ -28,6 +36,7 @@ def corregir_texto(texto, lenguaje):
     originales = texto.split("\n")
     de_texto = lineas_de_texto(originales)
     lineas = _quitar_mayusculas(originales, lenguaje, conocidas, de_texto)
+    lineas = _aplicar_plantillas(lineas, lenguaje, de_texto)
     veces = _palabras_propias(lineas, lenguaje, de_texto)
     corregidas = []
     cambios = []
@@ -40,7 +49,9 @@ def corregir_texto(texto, lenguaje):
             if es_codigo:
                 parte = _unir_operadores(parte, lenguaje)
                 parte = _quitar_espacios(parte, lenguaje)
+                parte = _unir_guiones(parte, conocidas, veces)
                 parte = _corregir_palabras(parte, lenguaje, conocidas, veces)
+                parte = _corregir_in(parte, lenguaje)
             partes.append(parte)
         corregida = "".join(partes)
         original = originales[numero - 1]
@@ -147,10 +158,13 @@ def _palabras_propias(lineas, lenguaje, de_texto):
             codigo.append(linea)
     repeticiones = _repeticiones(codigo)
     veces = {}
-    for palabra in _candidatas(codigo, repeticiones):
+    clases = _nombres_de_clase(codigo)
+    candidatas = _candidatas(codigo, repeticiones)
+    candidatas.sort(key=lambda palabra: -repeticiones[palabra])
+    for palabra in candidatas:
         if palabra in veces:
             continue
-        una_vez = repeticiones[palabra] == 1
+        una_vez = repeticiones[palabra] == 1 and palabra not in clases
         if una_vez and _propia_cercana(palabra, veces) is not None:
             continue
         veces[palabra] = repeticiones[palabra]
@@ -170,6 +184,16 @@ def _candidatas(codigo, repeticiones):
         if repeticiones[palabra] >= 2:
             candidatas.append(palabra)
     return candidatas
+
+
+def _nombres_de_clase(codigo):
+    clases = set()
+    for linea in codigo:
+        palabras = PALABRA.findall(linea)
+        for k in range(len(palabras) - 1):
+            if palabras[k] == "class":
+                clases.add(palabras[k + 1])
+    return clases
 
 
 def _repeticiones(codigo):
@@ -324,3 +348,77 @@ def _unir_operadores(linea, lenguaje):
         separado = operador[0] + " " + operador[1]
         linea = linea.replace(separado, operador)
     return linea
+
+
+def _sin_espacios(texto):
+    return "".join(texto.split()).lower().replace("'", '"')
+
+
+def _sangria(linea):
+    return linea[: len(linea) - len(linea.lstrip())]
+
+
+def _parecida(linea, modelo, maximo):
+    return distancia_letras(_sin_espacios(linea), _sin_espacios(modelo)) <= maximo
+
+
+def _plantilla_cercana(linea, lenguaje):
+    for plantilla in PLANTILLAS[lenguaje]:
+        if _sin_espacios(linea) == _sin_espacios(plantilla):
+            return linea
+    for plantilla in PLANTILLAS[lenguaje]:
+        if _parecida(linea, plantilla, len(_sin_espacios(plantilla)) * 0.4):
+            return _sangria(linea) + plantilla
+    return linea
+
+
+def _aplicar_plantillas(lineas, lenguaje, de_texto):
+    nuevas = []
+    for k, linea in enumerate(lineas):
+        if k not in de_texto and linea.strip() != "":
+            linea = _plantilla_cercana(linea, lenguaje)
+        nuevas.append(linea)
+    texto = _sin_espacios("\n".join(nuevas))
+    if lenguaje == "python" and _sin_espacios(PLANTILLAS["python"][0]) in texto:
+        nuevas = _corregir_main(nuevas, de_texto)
+    return nuevas
+
+
+def _corregir_main(lineas, de_texto):
+    nuevas = list(lineas)
+    definido = "def main(" in "\n".join(nuevas)
+    for k, linea in enumerate(nuevas):
+        if not definido and k not in de_texto and _parecida(linea, "def main():", 2):
+            nuevas[k] = _sangria(linea) + "def main():"
+            definido = True
+    llamada = _sin_espacios(PLANTILLAS["python"][0])
+    for k in range(1, len(nuevas)):
+        despues = _sin_espacios(nuevas[k - 1]) == llamada
+        if despues and _parecida(nuevas[k], "main()", 3):
+            nuevas[k] = _sangria(nuevas[k]) + "main()"
+    return nuevas
+
+
+def _unir_guiones(parte, conocidas, veces):
+    parte = re.sub(r"(?<=\w)[\u2014\u2013](?=\w)", "_", parte)
+    partes = []
+    inicio = 0
+    for encontrada in re.finditer(r"\b([A-Za-z_]\w*)-([A-Za-z_]\w*)\b", parte):
+        unida = encontrada.group(1) + "_" + encontrada.group(2)
+        partes.append(parte[inicio : encontrada.start()])
+        cercana = _propia_cercana(unida, veces)
+        if unida in veces or unida in conocidas:
+            partes.append(unida)
+        elif cercana is not None:
+            partes.append(cercana)
+        else:
+            partes.append(encontrada.group())
+        inicio = encontrada.end()
+    partes.append(parte[inicio:])
+    return "".join(partes)
+
+
+def _corregir_in(parte, lenguaje):
+    if lenguaje != "python":
+        return parte
+    return re.sub(r"\b(for\s+\w+\s+)(?!in\b)[A-Za-z]{1,2}(\s+)", r"\1in\2", parte)

@@ -76,7 +76,7 @@ def test_variables_numeradas():
 
 
 def test_respeta_nombres_compuestos():
-    texto = "def turn_around():\n    turn-around()\nif __name__ == '__main__':"
+    texto = "def turn_around():\n    turn_around()\nif __name__ == '__main__':"
     corregido, cambios = corregir_texto(texto, "python")
     assert corregido == texto
     assert cambios == []
@@ -121,3 +121,37 @@ def test_respeta_nombres_parecidos():
     corregido, cambios = corregir_texto(texto, "python")
     assert corregido == texto
     assert cambios == []
+
+
+def test_linea_main_de_python():
+    texto = 'def mam():\n    print(1)\nif_name —=="—mam_:\n    moim ()'
+    corregido, _ = corregir_texto(texto, "python")
+    esperado = 'def main():\n    print(1)\nif __name__ == "__main__":\n    main()'
+    assert corregido == esperado
+
+
+def test_respeta_main_bien_escrito():
+    texto = "def main():\n    pass\nif __name__ == '__main__':\n    main()"
+    corregido, cambios = corregir_texto(texto, "python")
+    assert corregido == texto
+    assert cambios == []
+
+
+def test_linea_main_de_java():
+    texto, _ = corregir_texto("public statc void mam(String[] arqs) {", "java")
+    assert texto == "public static void main(String[] args) {"
+
+
+def test_corrige_in_del_for():
+    texto, _ = corregir_texto("for i m str:\n    print(i)", "python")
+    assert texto == "for i in str:\n    print(i)"
+    texto, _ = corregir_texto("pares = [i for i im numeros if i > 0]", "python")
+    assert texto == "pares = [i for i in numeros if i > 0]"
+
+
+def test_une_guiones_de_nombres():
+    texto = "def es_primo(n):\n    pass\nif es-primo(7):\n    x = a-b"
+    corregido, _ = corregir_texto(texto, "python")
+    assert corregido == "def es_primo(n):\n    pass\nif es_primo(7):\n    x = a-b"
+    texto, _ = corregir_texto("move\u2014beeper()", "python")
+    assert texto == "move_beeper()"
