@@ -270,7 +270,7 @@ Las entradas usan la numeración del cronograma vigente del perfil. Los capítul
 - **Qué se hizo:** Se agregaron al preprocesamiento las funciones iluminar, que divide la imagen entre su fondo estimado para emparejar la luz, junto con enderezar, que busca el ángulo entre -5 y 5 grados en el que las filas de tinta quedan más marcadas. El servicio ahora prepara cada imagen con orientar, reducir, iluminar y enderezar.
 - **Problemas:** Aplicadas siempre, ambas correcciones empeoraron el CER medio de PaddleOCR en las 39 imágenes de Python, de 0,191 a 0,197, porque alteraban imágenes que ya estaban bien.
 - **Decisiones:** Las correcciones se aplican solo cuando hacen falta. La iluminación se corrige cuando el fondo más claro es al menos 1,2 veces el más oscuro, mientras que la inclinación se corrige cuando el ángulo es de al menos un grado y mejora el contraste de las filas al menos 1,2 veces. Con esto, el CER medio bajó a 0,184, mejorando 11 imágenes y empeorando 8. Esto revierte la decisión del 12/11/2026 de no corregir la inclinación, ya que la nueva prueba piloto incluye fotos giradas o con sombras. El proyecto llegó a 62 pruebas.
-- **Commits:** Incluido en `feat: corrige orientacion, iluminacion e inclinacion de las fotos`.
+- **Commits:** `feat: corrige iluminacion e inclinacion solo cuando hace falta`
 - **Pendiente:** Ajustar estos umbrales con las imágenes de PROGRAEDUCA 2026.
 
 ## 29/11/2026: Título y ejes de las figuras
@@ -292,7 +292,7 @@ Las entradas usan la numeración del cronograma vigente del perfil. Los capítul
   - Se agregó la función separar_pegada, que separa una palabra reservada del nombre que la sigue cuando ese nombre es una variable del estudiante, una función común o una sola letra. La letra suelta solo se separa si la palabra siguiente es reservada, ya que en py-27 fort wored terminaba como for t wored.
   - El resaltado ahora marca la pieza que quedó junto a lo que se quitó, como el paréntesis.
 - **Observaciones:** Con PaddleOCR en las 39 imágenes, el CER medio sin corrector es de 0,184, mientras que con el corrector baja a 0,158. Se encontró además que una variable que aparece una sola vez, como lista, se cambia por list, lo que queda registrado como limitación. El proyecto llegó a 66 pruebas.
-- **Commits:** Incluidos en `feat: agrega correccion lexica por distancia de levenshtein` y `feat: agrega pestana corregir con resaltado de cambios`.
+- **Commits:** `fix: separa palabras reservadas pegadas al nombre siguiente`, mientras que el resaltado de los espacios quitados quedó incluido en `feat: agrega pestana corregir con resaltado de cambios`.
 - **Pendiente:** Nueva prueba piloto con las 39 imágenes de Python y los 20 programas en Java.
 
 ## 03/12/2026: Observaciones del tutor
@@ -306,8 +306,9 @@ Las entradas usan la numeración del cronograma vigente del perfil. Los capítul
 ## 06/12/2026: Revisión del código y subida al repositorio
 
 - **Actividad del cronograma:** Objetivo 2, actividad 6, "Ajuste del preprocesamiento con las imágenes recolectadas" (planificada del 01/11/2026 al 06/12/2026).
-- **Qué se hizo:** Antes de subir el avance se revisó todo el código, se agregó un comentario breve a cada función, se reemplazaron los números sueltos del preprocesamiento por constantes con nombre, como LADO_MAXIMO o GRIS_TINTA, y se quitaron las líneas de depuración y la configuración antigua de PaddleOCR que estaban comentadas.
-- **Decisiones:** Como el avance desde el 16/11/2026 no se había subido, cada commit agrupa la versión final de los archivos de una funcionalidad, por lo que algunas entradas anteriores indican el commit en el que quedaron incluidas.
+- **Qué se hizo:** Antes de subir el avance se revisó todo el código, se quitaron los comentarios para dejar solo el código, se reemplazaron los números sueltos del preprocesamiento por constantes con nombre, como LADO_MAXIMO o GRIS_TINTA, y se quitaron las líneas de depuración y la configuración antigua de PaddleOCR que estaban comentadas.
+- **Problemas:** En la primera subida algunos archivos quedaron en una versión anterior, sin la separación de palabras pegadas, sin la corrección de iluminación e inclinación, sin la pestaña Corregir y sin el título de la figura, además de varios archivos sin el salto de línea final que pide Ruff.
+- **Decisiones:** Como el avance desde el 16/11/2026 no se había subido, cada commit agrupa los archivos de una funcionalidad. Lo que faltó se subió en commits adicionales, sin reescribir el historial ya publicado.
 - **Observaciones:** Las 66 pruebas pasan, junto con la revisión de estilo de Ruff.
-- **Commits:** `refactor: comenta las funciones y quita codigo de depuracion`, `docs: actualiza bitacora`
+- **Commits:** `refactor: comenta las funciones y quita codigo de depuracion`, `refactor: quita los comentarios y nombra las constantes`, `docs: actualiza bitacora`
 - **Pendiente:** Nueva prueba piloto con las 39 imágenes de Python y los 20 programas en Java.
