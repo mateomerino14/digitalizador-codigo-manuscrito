@@ -312,3 +312,16 @@ Las entradas usan la numeración del cronograma vigente del perfil. Los capítul
 - **Observaciones:** Las 66 pruebas pasan, junto con la revisión de estilo de Ruff.
 - **Commits:** `refactor: comenta las funciones y quita codigo de depuracion`, `refactor: quita los comentarios y nombra las constantes`, `docs: actualiza bitacora`
 - **Pendiente:** Nueva prueba piloto con las 39 imágenes de Python y los 20 programas en Java.
+
+## 07/12/2026: Mejoras del corrector
+
+- **Actividad del cronograma:** Objetivo 3, actividad 2, "Programación de la lógica de comparación y corrección" (planificada del 07/12/2026 al 20/12/2026).
+- **Qué se hizo:** Al revisar las líneas que el corrector dejaba mal en las 39 imágenes de Python, se agregaron cuatro reglas.
+  - La primera compara la línea completa con frases que casi todos los programas repiten, como `if __name__ == "__main__":` en Python o `public static void main(String[] args) {` en Java, reemplazándola cuando se parece lo suficiente, junto con la definición y la llamada de main cuando el programa usa esa frase.
+  - La segunda cambia por in la palabra corta que sigue a la variable de un for, como en for i m str.
+  - La tercera une los nombres separados por un guion largo, o por un guion cuando el nombre con guion bajo ya existe en el código, como is-prime por is_prime.
+  - La cuarta revisa primero los nombres que más se repiten, para que una variable mal leída una sola vez, como p_str, se cambie por la que el estudiante usa varias veces, como r_str.
+- **Problemas:** Al revisar primero los nombres repetidos, los nombres de clase de Java, como Mayor, se cambiaban por la variable mayor, por lo que los nombres que siguen a class se respetan siempre. También se probó una regla que agregaba los dos puntos al final de def, if o for, pero se descartó porque corregía errores reales del estudiante, que el prototipo no debe esconder.
+- **Observaciones:** Con PaddleOCR en las 39 imágenes, el CER medio con corrector bajó de 0,158 a 0,146, sin empeorar ninguna imagen. Al pasar el corrector por los textos de referencia de Python y Java, que no tienen errores de reconocimiento, cambia 14 líneas, una menos que antes. Como las reglas se diseñaron mirando estas mismas imágenes, su efecto real se medirá con las imágenes de PROGRAEDUCA 2026 y los programas en Java. El proyecto llegó a 71 pruebas.
+- **Commits:** `feat: corrige la linea main, el in del for y los nombres con guion`, `docs: actualiza bitacora`
+- **Pendiente:** Nueva prueba piloto con las 39 imágenes de Python y los 20 programas en Java.
