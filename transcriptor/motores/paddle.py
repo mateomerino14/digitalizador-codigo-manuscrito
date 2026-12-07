@@ -4,7 +4,6 @@ from comun.modelos import Linea, Resultado
 from transcriptor.motores.base import MotorHTR
 
 
-# Choque entre torch y paddle
 def _cargar_torch_primero():
     try:
         import torch  # noqa: F401
@@ -15,7 +14,6 @@ def _cargar_torch_primero():
 class MotorPaddle(MotorHTR):
     nombre = "paddleocr"
     _ocr = None
-
     def disponible(self):
         _cargar_torch_primero()
         try:
@@ -57,13 +55,6 @@ class MotorPaddle(MotorHTR):
             _cargar_torch_primero()
             from paddleocr import PaddleOCR
 
-            """cls._ocr = PaddleOCR(
-                use_doc_orientation_classify=False,
-                use_doc_unwarping=False,
-                use_textline_orientation=False,
-                enable_mkldnn=False,
-            )"""
-            # Probando con el modelo small
             cls._ocr = PaddleOCR(
                 text_detection_model_name="PP-OCRv6_small_det",
                 text_recognition_model_name="PP-OCRv6_small_rec",

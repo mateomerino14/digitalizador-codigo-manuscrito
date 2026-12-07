@@ -1,5 +1,4 @@
 import statistics
-
 from evaluador.metricas import cer
 from piloto import PILOTO, normalizar, referencia_de
 from transcriptor import servicio
@@ -36,7 +35,6 @@ def preparar_motor(extra):
     MotorPaddle._ocr = PaddleOCR(**parametros)
 
 
-# Medir CER y tiempo con conf cargada
 def medir():
     errores = []
     tiempos = []
@@ -50,7 +48,6 @@ def medir():
     return statistics.mean(errores), statistics.mean(tiempos)
 
 
-# Probando modelo small
 def main():
     resumen = []
     for nombre, extra in CONFIGURACIONES.items():

@@ -14,6 +14,7 @@ class MotorTrOCR(MotorHTR):
     _procesador = None
     _red = None
 
+    # Revision
     def disponible(self):
         try:
             import torch  # noqa: F401
@@ -22,12 +23,12 @@ class MotorTrOCR(MotorHTR):
             return False, "falta instalar torch o transformers"
         return True, ""
 
+    # Corta la imagen en segmentos
     def reconocer(self, ruta):
         procesador, red = self._cargar_modelo()
         inicio = time.perf_counter()
         imagen = Image.open(ruta).convert("RGB")
         lineas = []
-        # Se corta la imagen en lineas
         for izquierda, arriba, derecha, abajo in segmentar_lineas(limpiar(imagen)):
             caja = (
                 max(izquierda - 10, 0),
@@ -40,11 +41,13 @@ class MotorTrOCR(MotorHTR):
         texto = "\n".join(linea.texto for linea in lineas)
         return Resultado(self.nombre, texto, lineas, time.perf_counter() - inicio)
 
+    # Reconoce el texto de segmento obtenido
     def _leer(self, procesador, red, recorte):
         pixeles = procesador(images=recorte, return_tensors="pt").pixel_values
         ids = red.generate(pixeles, max_new_tokens=64)
         return procesador.batch_decode(ids, skip_special_tokens=True)[0]
 
+    # Carga modelo y reutiliza
     @classmethod
     def _cargar_modelo(cls):
         if cls._red is None:

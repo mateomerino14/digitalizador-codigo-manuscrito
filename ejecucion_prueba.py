@@ -1,8 +1,6 @@
 import sys
 from pathlib import Path
-
 from PIL import Image
-
 from transcriptor import servicio
 from transcriptor.preprocesamiento import limpiar
 

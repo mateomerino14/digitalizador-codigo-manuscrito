@@ -1,7 +1,7 @@
 import numpy as np
 
 
-# Separa la imagen en lineas de texto
+# Separa la imagen en segmentos
 def segmentar_lineas(imagen):
     tinta = np.asarray(imagen.convert("L")) < 128
     por_fila = tinta.sum(axis=1)
@@ -27,7 +27,6 @@ def _buscar_franjas(con_tinta):
             inicio = None
     if inicio is not None:
         franjas.append((inicio, len(con_tinta)))
-    # print(franjas)
     return franjas
 
 
@@ -65,7 +64,6 @@ def _unir(partes):
     unidas = []
     for linea in lineas:
         unidas.append((linea[0], linea[1]))
-    # print(unidas)
     return unidas
 
 

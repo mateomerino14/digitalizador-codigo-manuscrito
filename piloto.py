@@ -19,6 +19,7 @@ def normalizar(texto):
     return "\n".join(lineas)
 
 
+# Imagen de java o python 
 def imagenes_piloto():
     imagenes = []
     for lenguaje in ["python", "java"]:
