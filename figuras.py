@@ -12,15 +12,17 @@ FIGURAS = Path("datos/figuras")
 
 ETIQUETAS = {
     "es": {
-        "x": "Fila de píxeles",
-        "y": "Píxeles de tinta en la fila",
+        "titulo": "Cantidad de tinta en cada fila de la imagen",
+        "x": "Fila de la imagen (posición vertical en píxeles)",
+        "y": "Tinta en la fila (cantidad de píxeles)",
         "umbral": "10% de la fila más llena",
         "valle": "valle",
         "archivo": "tinta-por-fila.png",
     },
     "en": {
-        "x": "Pixel row",
-        "y": "Ink pixels in the row",
+        "titulo": "Amount of ink in each row of the image",
+        "x": "Image row (vertical position in pixels)",
+        "y": "Ink in the row (number of pixels)",
         "umbral": "10% of the fullest row",
         "valle": "valley",
         "archivo": "ink-per-row.png",
@@ -77,6 +79,7 @@ def guardar_grafico_tinta(ruta, idioma):
             ha="center",
             arrowprops={"arrowstyle": "->"},
         )
+    eje.set_title(etiquetas["titulo"], fontweight="bold")
     eje.set_xlabel(etiquetas["x"])
     eje.set_ylabel(etiquetas["y"])
     eje.spines["top"].set_visible(False)
@@ -88,7 +91,6 @@ def guardar_grafico_tinta(ruta, idioma):
     plt.close(figura)
 
 
-# Remarca liena reconocida por segmentacion
 def guardar_grafico_segmentacion(ruta):
     imagen = limpiar(Image.open(ruta)).convert("RGB")
     dibujo = ImageDraw.Draw(imagen)
