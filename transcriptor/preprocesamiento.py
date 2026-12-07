@@ -1,5 +1,10 @@
 import numpy as np
-from PIL import Image, ImageFilter
+from PIL import Image, ImageFilter, ImageOps
+
+
+# Endereza la foto segun la orientacion que guardo el celular
+def orientar(imagen):
+    return ImageOps.exif_transpose(imagen)
 
 
 def reducir(imagen):

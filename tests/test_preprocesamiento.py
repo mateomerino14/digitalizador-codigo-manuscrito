@@ -1,6 +1,6 @@
 from PIL import Image, ImageDraw
 
-from transcriptor.preprocesamiento import limpiar, reducir
+from transcriptor.preprocesamiento import limpiar, orientar, reducir
 
 
 def hoja(color, ancho=1):
@@ -38,3 +38,11 @@ def test_reduce_grande():
 def test_deja_pequena():
     imagen = Image.new("RGB", (800, 600), "white")
     assert reducir(imagen).size == (800, 600)
+
+
+def test_endereza_foto():
+    imagen = Image.new("RGB", (60, 40), "white")
+    datos = imagen.getexif()
+    datos[274] = 6
+    imagen.info["exif"] = datos.tobytes()
+    assert orientar(imagen).size == (40, 60)

@@ -4,7 +4,7 @@ from pathlib import Path
 from PIL import Image
 
 from transcriptor.motores import MOTORES
-from transcriptor.preprocesamiento import limpiar, reducir
+from transcriptor.preprocesamiento import limpiar, orientar, reducir
 
 
 def motores_disponibles():
@@ -25,7 +25,7 @@ def reconocer(ruta, nombre_motor, limpiar_imagen=True):
     listo, motivo = motor.disponible()
     if not listo:
         raise RuntimeError(f"{nombre_motor} no disponible: {motivo}")
-    imagen = reducir(Image.open(ruta))
+    imagen = reducir(orientar(Image.open(ruta)))
     if limpiar_imagen:
         imagen = limpiar(imagen)
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as carpeta:
