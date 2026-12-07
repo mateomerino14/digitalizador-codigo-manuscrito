@@ -97,9 +97,27 @@ def test_palabras_cortas():
 def test_quita_espacios():
     texto, _ = corregir_texto("print (x , y [0] )\nif (x > 0) :", "python")
     assert texto == "print(x, y[0])\nif (x > 0):"
-    
 
 
 def test_une_funciones_de_python():
     texto, _ = corregir_texto("for i in range (int (n / 2)):", "python")
     assert texto == "for i in range(int(n / 2)):"
+
+
+def test_separa_palabra_pegada():
+    texto, _ = corregir_texto("fori in range(5):\n    print(i)", "python")
+    assert texto == "for i in range(5):\n    print(i)"
+    texto, _ = corregir_texto("int total = 1;\nreturntotal;", "java")
+    assert texto == "int total = 1;\nreturn total;"
+
+
+def test_letra_suelta_antes_de_nombre():
+    texto, _ = corregir_texto("fort valor in valores:", "python")
+    assert texto == "for valor in valores:"
+
+
+def test_respeta_nombres_parecidos():
+    texto = "notas = 5\ninput(notas)"
+    corregido, cambios = corregir_texto(texto, "python")
+    assert corregido == texto
+    assert cambios == []
