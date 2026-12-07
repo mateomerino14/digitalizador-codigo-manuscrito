@@ -1,5 +1,3 @@
-# Vocabulario de cada lenguaje para la correccion lexica
-
 PALABRAS_RESERVADAS = {
     "python": set(
         """
@@ -55,7 +53,6 @@ SIMBOLOS = {
 }
 
 
-# Palabras contra las que se compara cada palabra reconocida
 def palabras_conocidas(lenguaje):
     if lenguaje not in PALABRAS_RESERVADAS:
         raise ValueError("lenguaje no soportado")

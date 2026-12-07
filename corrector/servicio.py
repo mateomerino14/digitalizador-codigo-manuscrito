@@ -2,7 +2,6 @@ from corrector.indentacion import indentar
 from corrector.lexico import corregir_texto
 
 
-# Indenta, corrige el texto reconocido
 def corregir(resultado, lenguaje):
     lenguaje = lenguaje.lower()
     if lenguaje not in ["python", "java"]:

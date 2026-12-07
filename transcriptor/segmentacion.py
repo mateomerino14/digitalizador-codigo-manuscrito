@@ -1,7 +1,6 @@
 import numpy as np
 
 
-# Separa la imagen en segmentos
 def segmentar_lineas(imagen):
     tinta = np.asarray(imagen.convert("L")) < 128
     por_fila = tinta.sum(axis=1)

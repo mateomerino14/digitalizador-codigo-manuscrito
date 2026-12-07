@@ -14,6 +14,7 @@ def _cargar_torch_primero():
 class MotorPaddle(MotorHTR):
     nombre = "paddleocr"
     _ocr = None
+
     def disponible(self):
         _cargar_torch_primero()
         try:
