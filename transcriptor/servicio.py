@@ -1,6 +1,8 @@
 import tempfile
 from pathlib import Path
+
 from PIL import Image
+
 from transcriptor import preprocesamiento
 from transcriptor.motores import MOTORES
 

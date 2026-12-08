@@ -1,5 +1,6 @@
 import sys
 from pathlib import Path
+
 from corrector.servicio import corregir
 from transcriptor import servicio
 

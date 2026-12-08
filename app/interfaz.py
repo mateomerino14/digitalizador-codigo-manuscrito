@@ -1,8 +1,10 @@
 import tempfile
 import time
 from pathlib import Path
+
 import streamlit as st
 from PIL import UnidentifiedImageError
+
 from app.componentes import encabezado, estilos, inicio, leyenda, progreso, tarjetas
 from app.resaltado import html_corregido, lineas_dudosas
 from corrector.servicio import corregir

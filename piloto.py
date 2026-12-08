@@ -1,5 +1,6 @@
 import csv
 from pathlib import Path
+
 from evaluador.metricas import cer, wer
 from transcriptor import servicio
 

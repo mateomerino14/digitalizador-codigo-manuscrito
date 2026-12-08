@@ -4,10 +4,14 @@ def distancia(a, b):
     for i, x in enumerate(a, start=1):
         actual = [i]
         for j, y in enumerate(b, start=1):
-            costo = 0 if x == y else 1
-            actual.append(
-                min(anterior[j] + 1, actual[j - 1] + 1, anterior[j - 1] + costo)
-            )
+            if x == y:
+                costo = 0
+            else:
+                costo = 1
+            borrar = anterior[j] + 1
+            agregar = actual[j - 1] + 1
+            cambiar = anterior[j - 1] + costo
+            actual.append(min(borrar, agregar, cambiar))
         anterior = actual
     return anterior[-1]
 

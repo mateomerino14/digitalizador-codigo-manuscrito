@@ -1,8 +1,10 @@
 import sys
 from pathlib import Path
+
 import matplotlib.pyplot as plt
 import numpy as np
 from PIL import Image, ImageDraw
+
 from transcriptor.preprocesamiento import limpiar
 from transcriptor.segmentacion import GRIS_TINTA, TINTA_MINIMA, VALLE, segmentar_lineas
 

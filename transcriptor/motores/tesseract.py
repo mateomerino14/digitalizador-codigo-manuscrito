@@ -1,5 +1,6 @@
 import shutil
 import time
+
 from comun.resultados import Linea, Resultado
 from transcriptor.motores.base import MotorHTR
 

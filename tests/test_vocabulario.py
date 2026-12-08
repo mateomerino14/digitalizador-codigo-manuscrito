@@ -1,5 +1,7 @@
 import keyword
+
 import pytest
+
 from corrector.vocabulario import (
     FUNCIONES_COMUNES,
     PALABRAS_RESERVADAS,

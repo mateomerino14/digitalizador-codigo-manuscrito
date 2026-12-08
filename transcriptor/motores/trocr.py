@@ -1,5 +1,7 @@
 import time
+
 from PIL import Image
+
 from comun.resultados import Linea, Resultado
 from transcriptor.motores.base import MotorHTR
 from transcriptor.preprocesamiento import limpiar

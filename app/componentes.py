@@ -1,4 +1,5 @@
 from pathlib import Path
+
 import streamlit as st
 
 CSS = Path(__file__).parent / "estilos.css"

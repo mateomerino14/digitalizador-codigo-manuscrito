@@ -91,7 +91,7 @@ def distancia_letras(a, b):
     return filas[len(a)][len(b)]
 
 
-# Lineas de corregir
+# Lineas que no se corrigen
 def _lineas_de_texto(lineas):
     de_texto = set()
     en_docstring = False
