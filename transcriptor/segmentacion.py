@@ -1,15 +1,21 @@
 import numpy as np
 
+GRIS_TINTA = 128
+TINTA_MINIMA = 2
+VALLE = 0.10
+PROPORCION_ALTURA = 0.3
+ALTO_MINIMO = 10
+
 
 def segmentar_lineas(imagen):
-    tinta = np.asarray(imagen.convert("L")) < 128
+    tinta = np.asarray(imagen.convert("L")) < GRIS_TINTA
     por_fila = tinta.sum(axis=1)
     partes = []
-    for arriba, abajo in _buscar_franjas(por_fila >= 2):
-        partes = partes + _dividir(por_fila, arriba, abajo)
+    for arriba, abajo in _buscar_franjas(por_fila >= TINTA_MINIMA):
+        partes += _dividir(por_fila, arriba, abajo)
     lineas = []
     for arriba, abajo in _unir(partes):
-        if abajo - arriba >= 10:
+        if abajo - arriba >= ALTO_MINIMO:
             columnas = np.where(tinta[arriba:abajo].any(axis=0))[0]
             lineas.append((int(columnas[0]), arriba, int(columnas[-1]) + 1, abajo))
     return lineas
@@ -31,7 +37,7 @@ def _buscar_franjas(con_tinta):
 
 def _dividir(por_fila, arriba, abajo):
     tramo = por_fila[arriba:abajo]
-    umbral = tramo.max() * 0.10
+    umbral = tramo.max() * VALLE
     partes = []
     for inicio, fin in _buscar_franjas(tramo >= umbral):
         partes.append((arriba + inicio, arriba + fin))
@@ -45,7 +51,7 @@ def _unir(partes):
     lineas = []
     pequenas = []
     for arriba, abajo in partes:
-        if abajo - arriba >= referencia * 0.3:
+        if abajo - arriba >= referencia * PROPORCION_ALTURA:
             lineas.append([arriba, abajo])
         else:
             pequenas.append((arriba, abajo))
@@ -73,7 +79,7 @@ def _altura_tipica(partes):
     mayor = max(alturas)
     altas = []
     for altura in alturas:
-        if altura >= mayor * 0.3:
+        if altura >= mayor * PROPORCION_ALTURA:
             altas.append(altura)
     altas.sort()
     return altas[len(altas) // 2]

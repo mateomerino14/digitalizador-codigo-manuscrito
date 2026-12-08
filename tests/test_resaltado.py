@@ -1,5 +1,5 @@
 from app.resaltado import html_corregido, lineas_dudosas, partes_cambiadas
-from comun.modelos import Linea
+from comun.resultados import Linea
 
 
 def test_marca_palabra_cambiada():

@@ -1,13 +1,12 @@
 import csv
 from pathlib import Path
-
 from evaluador.metricas import cer, wer
 from transcriptor import servicio
 
 PILOTO = Path("datos/piloto")
 RESULTADOS = PILOTO / "resultados.csv"
-MOTORES = ["tesseract", "paddleocr", "trocr"]
-COLUMNAS = ["imagen", "lenguaje", "motor", "limpieza", "cer", "wer", "segundos"]
+HERRAMIENTAS = ["tesseract", "paddleocr", "trocr"]
+COLUMNAS = ["imagen", "lenguaje", "herramienta", "limpieza", "cer", "wer", "segundos"]
 
 
 def normalizar(texto):
@@ -46,8 +45,8 @@ def filas_guardadas():
     return filas
 
 
-def clave(imagen, motor, limpieza):
-    return f"{imagen} {motor} {limpieza}"
+def clave(imagen, herramienta, limpieza):
+    return f"{imagen} {herramienta} {limpieza}"
 
 
 def guardar(fila):
@@ -59,32 +58,36 @@ def guardar(fila):
         escritor.writerow(fila)
 
 
-def evaluar_motores(imagenes, hechas):
+def nueva_fila(imagen, lenguaje, herramienta, limpieza):
+    fila = {"imagen": imagen, "lenguaje": lenguaje}
+    fila["herramienta"] = herramienta
+    fila["limpieza"] = limpieza
+    return fila
+
+
+def evaluar_herramientas(imagenes, hechas):
     for ruta, lenguaje in imagenes:
         referencia = referencia_de(ruta)
-        for motor in MOTORES:
+        for herramienta in HERRAMIENTAS:
             for limpieza in [False, True]:
-                texto_limpieza = "si" if limpieza else "no"
-                if clave(ruta.stem, motor, texto_limpieza) in hechas:
+                if limpieza:
+                    texto_limpieza = "si"
+                else:
+                    texto_limpieza = "no"
+                if clave(ruta.stem, herramienta, texto_limpieza) in hechas:
                     continue
-                print(f"{ruta.name} {motor} limpieza={limpieza}")
+                print(f"{ruta.name} {herramienta} limpieza={limpieza}")
                 try:
-                    resultado = servicio.reconocer(ruta, motor, limpieza)
+                    resultado = servicio.reconocer(ruta, herramienta, limpieza)
                 except Exception as error:
                     print(f"  error: {error}")
                     continue
                 texto = normalizar(resultado.texto)
-                guardar(
-                    {
-                        "imagen": ruta.stem,
-                        "lenguaje": lenguaje,
-                        "motor": motor,
-                        "limpieza": texto_limpieza,
-                        "cer": round(cer(referencia, texto), 4),
-                        "wer": round(wer(referencia, texto), 4),
-                        "segundos": round(resultado.segundos, 2),
-                    }
-                )
+                fila = nueva_fila(ruta.stem, lenguaje, herramienta, texto_limpieza)
+                fila["cer"] = round(cer(referencia, texto), 4)
+                fila["wer"] = round(wer(referencia, texto), 4)
+                fila["segundos"] = round(resultado.segundos, 2)
+                guardar(fila)
 
 
 def evaluar_nube(hechas):
@@ -94,21 +97,15 @@ def evaluar_nube(hechas):
     with open(archivo_nube, encoding="utf-8") as archivo:
         for dato in csv.DictReader(archivo):
             referencia = referencia_de(PILOTO / "python" / (dato["imagen"] + ".jpg"))
-            for motor in ["google", "azure"]:
-                if clave(dato["imagen"], motor, "dataset") in hechas:
+            for herramienta in ["google", "azure"]:
+                if clave(dato["imagen"], herramienta, "dataset") in hechas:
                     continue
-                texto = normalizar(dato[motor])
-                guardar(
-                    {
-                        "imagen": dato["imagen"],
-                        "lenguaje": "python",
-                        "motor": motor,
-                        "limpieza": "dataset",
-                        "cer": round(cer(referencia, texto), 4),
-                        "wer": round(wer(referencia, texto), 4),
-                        "segundos": 0,
-                    }
-                )
+                texto = normalizar(dato[herramienta])
+                fila = nueva_fila(dato["imagen"], "python", herramienta, "dataset")
+                fila["cer"] = round(cer(referencia, texto), 4)
+                fila["wer"] = round(wer(referencia, texto), 4)
+                fila["segundos"] = 0
+                guardar(fila)
 
 
 def promedio(filas, columna):
@@ -121,12 +118,12 @@ def promedio(filas, columna):
 def mostrar_resumen(filas):
     grupos = {}
     for fila in filas:
-        grupo = f"{fila['lenguaje']:<8} {fila['motor']:<10} {fila['limpieza']:<8}"
+        grupo = f"{fila['lenguaje']:<8} {fila['herramienta']:<11} {fila['limpieza']:<8}"
         if grupo not in grupos:
             grupos[grupo] = []
         grupos[grupo].append(fila)
     print()
-    print("lenguaje motor      limpieza    cer    wer    seg")
+    print("lenguaje herramienta limpieza    cer    wer    seg")
     for grupo in sorted(grupos):
         cer_medio = promedio(grupos[grupo], "cer")
         wer_medio = promedio(grupos[grupo], "wer")
@@ -139,8 +136,8 @@ def main():
     print(f"Imagenes encontradas: {len(imagenes)}")
     hechas = set()
     for fila in filas_guardadas():
-        hechas.add(clave(fila["imagen"], fila["motor"], fila["limpieza"]))
-    evaluar_motores(imagenes, hechas)
+        hechas.add(clave(fila["imagen"], fila["herramienta"], fila["limpieza"]))
+    evaluar_herramientas(imagenes, hechas)
     evaluar_nube(hechas)
     print(f"Resultados guardados en: {RESULTADOS}")
     mostrar_resumen(filas_guardadas())

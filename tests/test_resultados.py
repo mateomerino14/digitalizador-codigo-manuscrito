@@ -1,7 +1,4 @@
-import pytest
-
-from comun.modelos import Linea, Resultado
-from transcriptor.motores.base import MotorHTR
+from comun.resultados import Linea, Resultado
 
 
 def test_guarda_lineas():
@@ -16,8 +13,3 @@ def test_lista_propia():
     segundo = Resultado("prueba", "")
     primero.lineas.append(Linea("a", 0, 0))
     assert segundo.lineas == []
-
-
-def test_motor_incompleto():
-    with pytest.raises(TypeError):
-        MotorHTR()

@@ -7,7 +7,7 @@ Las entradas usan la numeración del cronograma vigente del perfil. Los capítul
 ## 07/11/2026: Revisión de la documentación de las herramientas HTR
 
 - **Actividad del cronograma:** Objetivo 1, actividad 3, "Revisión de la documentación de las herramientas HTR candidatas" (planificada del 18/10/2026 al 31/10/2026).
-- **Qué se hizo:** Se revisó la documentación oficial de Tesseract, PaddleOCR, TrOCR, Google Cloud Vision y Azure AI Vision, y se elaboró la tabla de características de cada herramienta del Capítulo 3.
+- **Qué se hizo:** Se revisó la documentación oficial de Tesseract, PaddleOCR, TrOCR, Google Cloud Vision y Azure AI Vision, elaborando además la tabla de características de cada herramienta del Capítulo 3.
 - **Decisiones:** Tesseract se mantiene como línea base, aunque no cuenta con un modelo para escritura a mano. TrOCR requiere segmentar las líneas antes de reconocerlas, ya que no las detecta por sí mismo. Los servicios en la nube se usarían dentro de su cantidad gratuita de solicitudes.
 - **Commits:** Ninguno, actividad documental.
 - **Pendiente:** Preparar la estructura del proyecto para la prueba piloto.
@@ -23,7 +23,7 @@ Las entradas usan la numeración del cronograma vigente del perfil. Los capítul
 ## 07/11/2026: Modelos de datos y contrato de los motores
 
 - **Actividad del cronograma:** Objetivo 1, actividad 4, "Prueba piloto con 39 imágenes del conjunto de datos de Islam et al. (2024), junto con al menos 20 programas en Java escritos a mano por el autor" (planificada del 18/10/2026 al 31/10/2026), como preparación de la estructura común para comparar las herramientas.
-- **Qué se hizo:** Se definieron las clases Linea y Resultado, que representan la salida de cualquier herramienta HTR, y la clase abstracta MotorHTR, que todos los motores deben cumplir.
+- **Qué se hizo:** Se definieron las clases Linea y Resultado, que representan la salida de cualquier herramienta HTR, junto con la clase abstracta MotorHTR, que todos los motores deben cumplir.
 - **Decisiones:** Se guarda la posición horizontal de cada línea para poder reconstruir la indentación más adelante. Se aplicó el patrón Estrategia para que todas las herramientas sean intercambiables y se puedan comparar en igualdad de condiciones.
 - **Commits:** `feat: agrega modelos de linea y resultado`, `feat: agrega contrato base de los motores HTR`, `test: agrega pruebas de los modelos y del contrato base`
 - **Pendiente:** Motor Tesseract como línea base.
@@ -49,7 +49,7 @@ Las entradas usan la numeración del cronograma vigente del perfil. Los capítul
 - **Actividad del cronograma:** Objetivo 1, actividad 4, "Prueba piloto con 39 imágenes del conjunto de datos de Islam et al. (2024), junto con al menos 20 programas en Java escritos a mano por el autor" (planificada del 18/10/2026 al 31/10/2026).
 - **Qué se hizo:** Se probó el motor Tesseract con dos imágenes de código manuscrito escritas sobre papel cuadriculado, una en Python y otra en Java, primero en su versión original y luego sin la cuadrícula.
 - **Decisiones:** Tesseract confunde las líneas de la cuadrícula con caracteres y no logra separar las líneas de código. Al conservar solo la tinta y eliminar la cuadrícula, el reconocimiento mejora notablemente, por lo que se incorporará una etapa de preprocesamiento antes del reconocimiento.
-- **Observaciones:** Con las imágenes limpias, Tesseract obtiene el mismo número de líneas que el código escrito, pero confunde caracteres parecidos, como el 0 con la O y el 1 con una barra vertical, y palabras reservadas, como range reconocida como mange y print como priot. La posición horizontal de la línea indentada es claramente mayor, 145 frente a valores entre 45 y 54 en Python, y 294 frente a valores entre 91 y 125 en Java, lo que permitirá reconstruir la indentación. En Java se pierden más símbolos, como los punto y coma y la llave de cierre.
+- **Observaciones:** Con las imágenes limpias, Tesseract obtiene el mismo número de líneas que el código escrito, pero confunde caracteres parecidos, como el 0 con la O y el 1 con una barra vertical, además de palabras reservadas, como range reconocida como mange y print como priot. La posición horizontal de la línea indentada es claramente mayor, 145 frente a valores entre 45 y 54 en Python, mientras que en Java es de 294 frente a valores entre 91 y 125, lo que permitirá reconstruir la indentación. En Java se pierden más símbolos, como los punto y coma y la llave de cierre.
 - **Commits:** Ninguno, prueba manual.
 - **Pendiente:** Registro de motores, servicio del transcriptor y preprocesamiento de las imágenes.
 
@@ -71,7 +71,7 @@ Las entradas usan la numeración del cronograma vigente del perfil. Los capítul
 
 ## 08/11/2026: Preprocesamiento de las imágenes
 
-- **Actividad del cronograma:** Objetivo 1, actividad 4, "Prueba piloto con 39 imágenes del conjunto de datos de Islam et al. (2024), junto con al menos 20 programas en Java escritos a mano por el autor" (planificada del 18/10/2026 al 31/10/2026), y Objetivo 2, actividad 2, "Programación de la lógica de preprocesamiento y segmentación de las imágenes" (planificada del 01/11/2026 al 06/12/2026).
+- **Actividad del cronograma:** Objetivo 1, actividad 4, "Prueba piloto con 39 imágenes del conjunto de datos de Islam et al. (2024), junto con al menos 20 programas en Java escritos a mano por el autor" (planificada del 18/10/2026 al 31/10/2026), junto con el Objetivo 2, actividad 2, "Programación de la lógica de preprocesamiento y segmentación de las imágenes" (planificada del 01/11/2026 al 06/12/2026).
 - **Qué se hizo:** Se implementó la etapa de preprocesamiento, que binariza la imagen conservando la tinta negra y azul, elimina la cuadrícula del papel y reduce el ruido con un filtro de mediana. El servicio del transcriptor aplica esta etapa antes de entregar la imagen a cualquier motor.
 - **Decisiones:** Un píxel se considera tinta si su nivel de gris es menor a 110, o si su componente azul supera al rojo en más de 35 con un gris menor a 160. El preprocesamiento puede desactivarse para comparar los resultados con y sin limpieza en la prueba piloto.
 - **Observaciones:** Con las fotos originales en papel cuadriculado, la limpieza automática produjo el mismo resultado que la limpieza manual, con las mismas posiciones de línea. En Python, la palabra range fue reconocida correctamente, aunque el cero se reconoció como © y la i como ji.
@@ -91,9 +91,9 @@ Las entradas usan la numeración del cronograma vigente del perfil. Los capítul
 
 - **Actividad del cronograma:** Objetivo 1, actividad 4, "Prueba piloto con 39 imágenes del conjunto de datos de Islam et al. (2024), junto con al menos 20 programas en Java escritos a mano por el autor" (planificada del 18/10/2026 al 31/10/2026).
 - **Qué se hizo:** Se integró PaddleOCR como segundo motor, registrándolo sin modificar el servicio. Como PaddleOCR detecta fragmentos de texto, se agrupan los que están a la misma altura para formar líneas completas de código.
-- **Decisiones:** El modelo se carga una sola vez y se reutiliza, y el tiempo de reconocimiento se mide sin incluir esa carga. La confianza se convierte a la escala de 0 a 100 para compararla con Tesseract.
-- **Problemas:** PaddlePaddle 3.3.1 falla en Windows sin tarjeta gráfica con el error `ConvertPirAttribute2RuntimeAttribute not support`, causado por la librería de aceleración oneDNN. Se resolvió desactivándola con `enable_mkldnn=False`.
-- **Observaciones:** Se usó el modelo PP-OCRv6 medium, la versión por defecto de PaddleOCR 3.7.0. Reconoció mucho mejor que Tesseract, sobre todo en Java. Los errores más frecuentes fueron suma como soma, el 5 como s, el 0 como O y println como printin, y la llave de cierre se detectó sin texto. La indentación se conservó en ambas imágenes. Sin oneDNN, el reconocimiento tardó entre 17 y 35 segundos por imagen.
+- **Decisiones:** El modelo se carga una sola vez y se reutiliza, mientras que el tiempo de reconocimiento se mide sin incluir esa carga. La confianza se convierte a la escala de 0 a 100 para compararla con Tesseract.
+- **Problemas:** PaddlePaddle 3.3.1 falla en Windows sin tarjeta gráfica con el error `ConvertPirAttribute2RuntimeAttribute not support`, causado por la biblioteca de aceleración oneDNN. Se resolvió desactivándola con `enable_mkldnn=False`.
+- **Observaciones:** Se usó el modelo PP-OCRv6 medium, la versión por defecto de PaddleOCR 3.7.0. Reconoció mucho mejor que Tesseract, sobre todo en Java. Los errores más frecuentes fueron suma como soma, el 5 como s, el 0 como O y println como printin, mientras que la llave de cierre se detectó sin texto. La indentación se conservó en ambas imágenes. Sin oneDNN, el reconocimiento tardó entre 17 y 35 segundos por imagen.
 - **Commits:** `feat: agrega motor PaddleOCR`, `feat: registra el motor PaddleOCR`, `test: agrega prueba de agrupacion de lineas de PaddleOCR`, `fix: excluye la carga del modelo del tiempo de Paddle`
 - **Pendiente:** Motor TrOCR con segmentación de líneas.
 
@@ -125,7 +125,7 @@ Las entradas usan la numeración del cronograma vigente del perfil. Los capítul
   - Un primer umbral relativo a toda la imagen separó esas líneas, pero eliminó en Java la línea con la llave de cierre, por tener muy poca tinta.
   - En Java, los pedazos de la llave de apertura, las colas de los punto y coma y los puntos de la i aparecían como líneas sueltas. Al ser muchos, la mediana de alturas quedaba en el tamaño de un pedazo y no de una línea.
 - **Decisiones:**
-  - Los bloques de tinta se buscan con un umbral mínimo de 2 píxeles por fila, para no perder ningún trazo, y cada bloque se divide donde su tinta baja del 10% de su propia fila más llena.
+  - Los bloques de tinta se buscan con un umbral mínimo de 2 píxeles por fila, para no perder ningún trazo, mientras que cada bloque se divide donde su tinta baja del 10% de su propia fila más llena.
   - La altura típica de una línea se calcula con la mediana de las partes que miden al menos el 30% de la más alta.
   - Las partes menores al 30% de esa altura se consideran pedazos y se unen con la línea más cercana, arriba o abajo, si están a menos de media altura típica.
   - Todas las reglas son relativas, para adaptarse al tamaño de la letra de cada imagen. Cada caso quedó cubierto con una prueba unitaria.
@@ -136,16 +136,16 @@ Las entradas usan la numeración del cronograma vigente del perfil. Los capítul
 ## 11/11/2026 - 15/11/2026: Estilo y legibilidad del código
 
 - **Actividad del cronograma:** Objetivo 2, actividad 3, "Programación de la lógica de transcripción" (planificada del 01/11/2026 al 06/12/2026).
-- **Qué se hizo:** Se reescribió el motor PaddleOCR con estructuras básicas y funciones pequeñas con nombre, y se aplicó la guía de estilo PEP 8 a todo el proyecto con la herramienta Ruff, tanto en el formato como en el orden de los imports.
-- **Decisiones:** Se prioriza la legibilidad sobre la brevedad, para que cada función pueda explicarse línea por línea. Se quitaron las anotaciones de tipo en los valores de retorno. Los imports que solo comprueban si una librería está instalada se marcan con `# noqa: F401`, porque son intencionales.
+- **Qué se hizo:** Se reescribió el motor PaddleOCR con estructuras básicas y funciones pequeñas con nombre, además de aplicar la guía de estilo PEP 8 a todo el proyecto con la herramienta Ruff, tanto en el formato como en el orden de los imports.
+- **Decisiones:** Se prioriza la legibilidad sobre la brevedad, para que cada función pueda explicarse línea por línea. Se quitaron las anotaciones de tipo en los valores de retorno. Los imports que solo comprueban si una biblioteca está instalada se marcan con `# noqa: F401`, porque son intencionales.
 - **Commits:** `fix: ajuste de codigo`, `style: corrige comentarios y formato segun PEP 8`, `style: aplica formato PEP 8 con ruff`, `refactor: segmentacion final, pruebas y ajustes de estilo con ruff`
 - **Pendiente:** Configuración de Ruff y script de las figuras del Capítulo 3.
 
 ## 12/11/2026: Documentación de la implementación del transcriptor
 
 - **Actividad del cronograma:** Objetivo 2, actividad 3, "Programación de la lógica de transcripción" (planificada del 01/11/2026 al 06/12/2026).
-- **Qué se hizo:** Se documentó en el Capítulo 3 la implementación del componente transcriptor, con el preprocesamiento, la integración de las herramientas y la segmentación de líneas, y se agregó la exclusión de los servicios en la nube a la prueba piloto.
-- **Decisiones:** Se definieron las condiciones de captura de las imágenes, de frente, con iluminación uniforme, tinta negra o azul y una sola hoja por imagen, ya que el proyecto trata sobre el reconocimiento del código y no sobre el tratamiento de imágenes. Por ello no se implementa la corrección de inclinación, y estas mismas condiciones se aplicarán en la captura de la muestra.
+- **Qué se hizo:** Se documentó en el Capítulo 3 la implementación del componente transcriptor, con el preprocesamiento, la integración de las herramientas y la segmentación de líneas, agregando además la exclusión de los servicios en la nube a la prueba piloto.
+- **Decisiones:** Se definieron las condiciones de captura de las imágenes, de frente, con iluminación uniforme, tinta negra o azul y una sola hoja por imagen, ya que el proyecto trata sobre el reconocimiento del código y no sobre el tratamiento de imágenes. Por ello no se implementa la corrección de inclinación, mientras que estas mismas condiciones se aplicarán en la captura de la muestra.
 - **Commits:** Ninguno, actividad documental.
 - **Pendiente:** Imágenes y referencias de la prueba piloto.
 
@@ -161,7 +161,7 @@ Las entradas usan la numeración del cronograma vigente del perfil. Los capítul
 
 - **Actividad del cronograma:** Objetivo 1, actividad 4, "Prueba piloto con 39 imágenes del conjunto de datos de Islam et al. (2024), junto con al menos 20 programas en Java escritos a mano por el autor" (planificada del 18/10/2026 al 31/10/2026).
 - **Qué se hizo:** Al volver a ejecutar PaddleOCR después de instalar PyTorch para TrOCR, el motor dejó de funcionar.
-- **Problemas:** PaddleOCR carga la librería modelscope, que a su vez carga PyTorch. En Windows, cuando PaddlePaddle se carga primero, PyTorch falla al cargar sus librerías con el error `WinError 127` en `shm.dll`.
+- **Problemas:** PaddleOCR carga la biblioteca modelscope, que a su vez carga PyTorch. En Windows, cuando PaddlePaddle se carga primero, PyTorch falla al cargar sus bibliotecas con el error `WinError 127` en `shm.dll`.
 - **Decisiones:** Se comprobó que el error solo ocurre cuando PaddlePaddle se carga antes que PyTorch. Se agregó al motor PaddleOCR una función que carga PyTorch primero, si está instalado, antes de cargar PaddlePaddle. Si PyTorch no está instalado, el motor funciona igual. Con el ajuste, PaddleOCR y TrOCR funcionan en el mismo entorno. PaddleOCR reconoció la imagen de Python en 15 segundos y TrOCR en 13.
 - **Commits:** `fix: carga torch antes que paddle para evitar conflicto de librerias en Windows`
 - **Pendiente:** Imágenes y referencias de la prueba piloto.
@@ -169,8 +169,8 @@ Las entradas usan la numeración del cronograma vigente del perfil. Los capítul
 ## 15/11/2026: Dataset y script de la prueba piloto
 
 - **Actividad del cronograma:** Objetivo 1, actividad 4, "Prueba piloto con 39 imágenes del conjunto de datos de Islam et al. (2024), junto con al menos 20 programas en Java escritos a mano por el autor" (planificada del 18/10/2026 al 31/10/2026).
-- **Qué se hizo:** Se buscó un conjunto de datos público de código manuscrito y se encontró el de Islam et al. (2024), con 55 imágenes de código Python escrito por estudiantes, el texto de referencia de cada una y la salida de Google Cloud Vision y Azure. Se eligieron 19 imágenes y se creó el script piloto.py, que ejecuta Tesseract, PaddleOCR y TrOCR sobre cada imagen, sin limpieza y con limpieza, y guarda el CER, el WER y el tiempo en un archivo CSV.
-- **Decisiones:** Se eligieron solo las imágenes que cumplen las condiciones de captura del prototipo, descartando las hojas rayadas, las fotos giradas o lejanas, las que tienen sombras fuertes o luz de color, y las que tienen texto impreso al reverso. Una imagen que venía girada según los datos de la cámara se guardó derecha. Antes de calcular las métricas se quitan la indentación y las líneas vacías, porque las herramientas HTR no devuelven la indentación, que la reconstruye después el corrector. Las salidas de Google y Azure del dataset se usan como referencia, ya que esos servicios no pudieron habilitarse. Como el dataset no tiene Java, las imágenes de Java se escribirán a mano.
+- **Qué se hizo:** Se buscó un conjunto de datos público de código manuscrito y se encontró el de Islam et al. (2024), con 55 imágenes de código Python escrito por estudiantes, el texto de referencia de cada una y la salida de Google Cloud Vision y Azure. Se eligieron 19 imágenes y se creó el script piloto.py, que ejecuta Tesseract, PaddleOCR y TrOCR sobre cada imagen, sin limpieza y con limpieza, guardando el CER, el WER y el tiempo en un archivo CSV.
+- **Decisiones:** Se eligieron solo las imágenes que cumplen las condiciones de captura del prototipo, descartando las hojas rayadas, las fotos giradas o lejanas, las que tienen sombras fuertes o luz de color, además de las que tienen texto impreso al reverso. Una imagen que venía girada según los datos de la cámara se guardó derecha. Antes de calcular las métricas se quitan la indentación y las líneas vacías, porque las herramientas HTR no devuelven la indentación, que la reconstruye después el corrector. Las salidas de Google y Azure del dataset se usan como referencia, ya que esos servicios no pudieron habilitarse. Como el dataset no tiene Java, las imágenes de Java se escribirán a mano.
 - **Commits:** `feat: agrega script de la prueba piloto`
 - **Pendiente:** Resultados de la prueba piloto e imágenes de Java.
 
@@ -178,7 +178,7 @@ Las entradas usan la numeración del cronograma vigente del perfil. Los capítul
 
 - **Actividad del cronograma:** Objetivo 2, actividad 1, "Diseño de la arquitectura del prototipo con el modelo C4" (planificada del 01/11/2026 al 06/12/2026).
 - **Qué se hizo:** Se elaboró en Miro el modelo C4 del prototipo con sus cuatro niveles. El diagrama de contexto muestra al docente, el prototipo, Tesseract OCR y los repositorios de modelos preentrenados. El diagrama de contenedores separa la aplicación web en Streamlit, la base de datos SQLite y los modelos locales. El diagrama de componentes muestra la interfaz, el servicio de transcripción, los tres motores, el preprocesamiento, la segmentación, el corrector y el evaluador. El diagrama de código corresponde al componente transcriptor.
-- **Decisiones:** El diagrama de código se hizo solo para el transcriptor, porque es el único componente programado hasta ahora. Se hará también para el corrector y para el evaluador cuando estén programados. Los módulos de Python sin clases se marcaron con el estereotipo «module», y la herencia de los motores con «extends». El diagrama de código se revisó contra el código del repositorio para que coincidan los nombres, los atributos y los métodos.
+- **Decisiones:** El diagrama de código se hizo solo para el transcriptor, porque es el único componente programado hasta ahora. Se hará también para el corrector y para el evaluador cuando estén programados. Los módulos de Python sin clases se marcaron con el estereotipo «module», mientras que la herencia de los motores con «extends». El diagrama de código se revisó contra el código del repositorio para que coincidan los nombres, los atributos y los métodos.
 - **Commits:** Ninguno, actividad de diseño.
 - **Pendiente:** Documentar la arquitectura en el Capítulo 3.
 
@@ -306,7 +306,7 @@ Las entradas usan la numeración del cronograma vigente del perfil. Los capítul
 ## 06/12/2026: Revisión del código y subida al repositorio
 
 - **Actividad del cronograma:** Objetivo 2, actividad 6, "Ajuste del preprocesamiento con las imágenes recolectadas" (planificada del 01/11/2026 al 06/12/2026).
-- **Qué se hizo:** Antes de subir el avance se revisó todo el código, se quitaron los comentarios para dejar solo el código, se reemplazaron los números sueltos del preprocesamiento por constantes con nombre, como LADO_MAXIMO o GRIS_TINTA, y se quitaron las líneas de depuración y la configuración antigua de PaddleOCR que estaban comentadas.
+- **Qué se hizo:** Antes de subir el avance se revisó todo el código, se quitaron los comentarios para dejar solo el código, se reemplazaron los números sueltos del preprocesamiento por constantes con nombre, como LADO_MAXIMO o GRIS_TINTA, además de quitar las líneas de depuración y la configuración antigua de PaddleOCR que estaban comentadas.
 - **Problemas:** En la primera subida algunos archivos quedaron en una versión anterior, sin la separación de palabras pegadas, sin la corrección de iluminación e inclinación, sin la pestaña Corregir y sin el título de la figura, además de varios archivos sin el salto de línea final que pide Ruff.
 - **Decisiones:** Como el avance desde el 16/11/2026 no se había subido, cada commit agrupa los archivos de una funcionalidad. Lo que faltó se subió en commits adicionales, sin reescribir el historial ya publicado.
 - **Observaciones:** Las 66 pruebas pasan, junto con la revisión de estilo de Ruff.
@@ -321,7 +321,52 @@ Las entradas usan la numeración del cronograma vigente del perfil. Los capítul
   - La segunda cambia por in la palabra corta que sigue a la variable de un for, como en for i m str.
   - La tercera une los nombres separados por un guion largo, o por un guion cuando el nombre con guion bajo ya existe en el código, como is-prime por is_prime.
   - La cuarta revisa primero los nombres que más se repiten, para que una variable mal leída una sola vez, como p_str, se cambie por la que el estudiante usa varias veces, como r_str.
-- **Problemas:** Al revisar primero los nombres repetidos, los nombres de clase de Java, como Mayor, se cambiaban por la variable mayor, por lo que los nombres que siguen a class se respetan siempre. También se probó una regla que agregaba los dos puntos al final de def, if o for, pero se descartó porque corregía errores reales del estudiante, que el prototipo no debe esconder.
-- **Observaciones:** Con PaddleOCR en las 39 imágenes, el CER medio con corrector bajó de 0,158 a 0,146, sin empeorar ninguna imagen. Al pasar el corrector por los textos de referencia de Python y Java, que no tienen errores de reconocimiento, cambia 14 líneas, una menos que antes. Como las reglas se diseñaron mirando estas mismas imágenes, su efecto real se medirá con las imágenes de PROGRAEDUCA 2026 y los programas en Java. El proyecto llegó a 71 pruebas.
-- **Commits:** `feat: corrige la linea main, el in del for y los nombres con guion`, `docs: actualiza bitacora`
+- **Problemas:**
+  - Al revisar primero los nombres repetidos, los nombres de clase de Java, como Mayor, se cambiaban por la variable mayor, por lo que los nombres que siguen a class se respetan siempre.
+  - Se probó una regla que agregaba los dos puntos al final de def, if o for, pero se descartó porque corregía errores reales del estudiante, que el prototipo no debe esconder.
+  - Al pasar el corrector por los textos de referencia de Python y Java, que no tienen errores de reconocimiento, cambiaba 15 líneas de código correcto, como toString por String, el espacio antes de los dos puntos en el for de Java o Canvas por canvas.
+- **Decisiones:** Se agregó toString a las funciones comunes de Java, los espacios antes de los dos puntos solo se quitan en Python, mientras que los nombres que solo difieren en las mayúsculas se tratan como nombres distintos. Con esto, los cambios sobre los textos de referencia bajaron de 15 a 7, que en su mayoría corresponden a la mayúscula al inicio de la línea.
+- **Observaciones:** Con PaddleOCR en las 39 imágenes, el CER medio con corrector bajó de 0,158 a 0,146, sin empeorar ninguna imagen. Como las reglas se diseñaron mirando estas mismas imágenes, su efecto real se medirá con las imágenes de PROGRAEDUCA 2026 y los programas en Java. El proyecto llegó a 72 pruebas.
+- **Commits:** `feat: corrige la linea main, el in del for y los nombres con guion`, `fix: evita cambios sobre codigo correcto de java y nombres con mayuscula`, `docs: actualiza bitacora`
 - **Pendiente:** Nueva prueba piloto con las 39 imágenes de Python y los 20 programas en Java.
+
+## 07/12/2026: Rediseño de la interfaz
+
+- **Actividad del cronograma:** Objetivo 3, actividad 4, "Programación de la interfaz de corrección" (planificada del 07/12/2026 al 20/12/2026).
+- **Qué se hizo:** Se rediseñó la interfaz pensando en el docente que la usará.
+  - Se agregó un tema con color principal azul y un encabezado con el nombre del prototipo, ocultando el menú y el pie de página de Streamlit.
+  - Las opciones pasaron a una barra lateral, mientras que las pestañas Reconocer y Corregir, que repetían la imagen y el texto reconocido, se unieron en la pestaña Revisión, que muestra en tres columnas la imagen original, el código reconocido y el corregido.
+  - Al reconocer, un recuadro con barra de avance muestra cada etapa del procesamiento. Para ello, el servicio del transcriptor recibe una función opcional a la que avisa cuando empieza cada etapa.
+  - Se agregaron una pantalla inicial con las condiciones de captura, tarjetas con las líneas, el tiempo, las líneas corregidas y las líneas por revisar, una leyenda de colores, junto con un signo de exclamación en las líneas de baja confianza, para no depender solo del color.
+  - El archivo descargado lleva el nombre de la imagen, como py-05_corregido.py, mientras que la tabla de cambios y la posición de cada línea quedaron en secciones plegables. Bajo las columnas aparece el código final en un cuadro editable, con el botón de descarga debajo, que entrega la versión con las ediciones del docente.
+  - Al ocultar el menú de Streamlit también quedaba oculto el botón para volver a abrir la barra lateral, por lo que al contraerla, o en ventanas angostas donde se contrae sola, ya no se podía abrir. Ahora solo se ocultan el menú y el pie de página, dejando a la vista ese botón.
+  - Se ajustó el cargador de archivos, con el ícono de la imagen en azul, un ícono de basurero para quitarla y sin el botón para agregar más archivos, ya que se revisa una imagen a la vez. El botón de descarga ocupa el ancho de la columna, con su ícono y separado del código.
+  - El código de la interfaz se separó en interfaz.py, con el flujo de la página, componentes.py, con los fragmentos HTML del encabezado, las tarjetas, la leyenda, la pantalla inicial y el recuadro de avance, junto con estilos.css, que reúne todos los estilos, incluidos los del código resaltado que antes estaban en resaltado.py.
+  - Se simplificaron los textos de la interfaz, como la leyenda Baja confianza, mientras que el encabezado indica la modalidad Tesis junto con el nombre del autor.
+- **Decisiones:** La opción Limpiar la imagen se marca sola al elegir Tesseract, la única herramienta que mejoró con la limpieza en la prueba piloto, mientras que con PaddleOCR y TrOCR viene desmarcada, ya que en ellas empeoró el CER en las hojas sin cuadrícula. Además, PaddleOCR aparece en la lista como recomendada, para que el docente no elija sin saberlo una herramienta menos precisa. Se probó también una línea de pasos sobre las pestañas, pero se descartó porque repetía lo que ya indican las pestañas.
+- **Observaciones:** Se agregó una prueba del aviso de las etapas, con lo que el proyecto llegó a 73 pruebas.
+- **Commits:** `feat: rediseña la interfaz con barra lateral, pestana revision y avance por etapas`, `docs: actualiza bitacora`
+- **Pendiente:** Nueva prueba piloto con las 39 imágenes de Python y los 20 programas en Java.
+
+## 07/12/2026: Cambio de modalidad y actualización de la tesis
+
+- **Actividad del cronograma:** Documentación del perfil y de la tesis.
+- **Qué se hizo:** Se cambió proyecto de grado por tesis en el perfil, la tesis y el encabezado de la interfaz, ya que el documento se presenta en la modalidad Tesis. En el Capítulo 4 se documentaron las nuevas reglas del corrector, junto con la nueva interfaz y sus capturas, mientras que los Capítulos 3 y 5 se redactaron en tiempo presente.
+- **Decisiones:** El anexo del consentimiento de PROGRAEDUCA 2026 se mantiene tal como se aplicó en el evento, aunque diga proyecto de grado, porque es el documento que firmaron los participantes.
+- **Commits:** Ninguno, actividad documental.
+- **Pendiente:** Revisar el código archivo por archivo antes de subir los cambios del 07/12/2026.
+
+## 08/12/2026: Revisión de nombres y estructuras del código
+
+- **Actividad del cronograma:** Objetivo 3, actividades 2 y 4, "Programación de la lógica de comparación y corrección" y "Programación de la interfaz de corrección" (planificadas del 07/12/2026 al 20/12/2026).
+- **Qué se hizo:** Se revisaron archivo por archivo la interfaz y el componente corrector, para que los nombres sigan los términos del Capítulo 2 y la guía PEP 8, con estructuras simples.
+  - Las funciones de la interfaz tomaron nombres más cortos, como barra_lateral, revision o descarga, mientras que el reconocimiento de la imagen pasó a la función procesar. El HTML fijo del encabezado, la leyenda y la pantalla inicial quedó en constantes de componentes.py.
+  - Las condiciones escritas en una sola línea se reemplazaron por if y else, mientras que las llamadas largas se acortaron guardando antes sus valores en variables.
+  - En vocabulario.py cada lista de palabras quedó como un texto aparte, mientras que en lexico.py las frases de main pasaron a constantes y el vocabulario se importa como módulo.
+  - Las funciones que solo se usan dentro de su archivo llevan un guion bajo al inicio, según PEP 8, como _vecina y _juntar en resaltado.py o _separar_pegada en lexico.py.
+  - Se agregaron comentarios breves a cinco funciones de lexico.py, como distancia_letras o separar_codigo, para entender rápido lo que hacen.
+- **Problemas:** Streamlit 1.67 marca como obsoleta la opción use_container_width de los botones, por lo que se cambió por width="stretch". Además, en lexico.py un parámetro se llamaba modelo, palabra que en la tesis designa la red neuronal de una herramienta, por lo que se renombró.
+- **Decisiones:** Las comas finales que agrega Ruff al dividir una llamada en varias líneas se evitan acortando la llamada, lo que cambia la decisión del 15/11/2026 de aceptarlas. Se mantienen los nombres que usan las pruebas o que menciona la tesis, como separar_codigo, niveles o palabras_conocidas, junto con resultado.motor, que guarda el nombre del motor que produjo el resultado.
+- **Observaciones:** Antes y después de los cambios, el corrector devolvió el mismo texto en 156 casos, que son las 39 imágenes de Python y los textos de referencia, cada uno en Python y en Java. Las 73 pruebas pasan, junto con la revisión de estilo de Ruff.
+- **Commits:** Como estos cambios se hicieron antes de subir los commits del 07/12/2026, quedan incluidos en `fix: evita cambios sobre codigo correcto de java y nombres con mayuscula` y `feat: rediseña la interfaz con barra lateral, pestana revision y avance por etapas`, junto con `docs: actualiza bitacora`.
+- **Pendiente:** Revisar con el mismo criterio las carpetas transcriptor y comun, evaluando si comun/modelos.py se renombra para no confundirlo con los modelos de las herramientas. Nueva prueba piloto con las 39 imágenes de Python y los 20 programas en Java.

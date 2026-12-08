@@ -1,8 +1,6 @@
 import sys
 from pathlib import Path
-
 from PIL import Image
-
 from transcriptor import servicio
 from transcriptor.preprocesamiento import limpiar
 
@@ -13,7 +11,7 @@ def elegir_imagen():
     return Path("datos/py-p2.png")
 
 
-def elegir_motor():
+def elegir_herramienta():
     if len(sys.argv) > 2:
         return sys.argv[2]
     return "paddleocr"
@@ -43,7 +41,7 @@ def main():
         print(f"No existe la imagen: {ruta}")
         return
     guardar_limpia(ruta)
-    resultado = servicio.reconocer(ruta, elegir_motor())
+    resultado = servicio.reconocer(ruta, elegir_herramienta())
     mostrar_resultado(resultado)
 
 

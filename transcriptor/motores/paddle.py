@@ -1,6 +1,6 @@
 import time
 
-from comun.modelos import Linea, Resultado
+from comun.resultados import Linea, Resultado
 from transcriptor.motores.base import MotorHTR
 
 
@@ -11,9 +11,22 @@ def _cargar_torch_primero():
         pass
 
 
+def _opciones():
+    opciones = {}
+    opciones["text_detection_model_name"] = "PP-OCRv6_small_det"
+    opciones["text_recognition_model_name"] = "PP-OCRv6_small_rec"
+    opciones["text_det_limit_type"] = "max"
+    opciones["text_det_limit_side_len"] = 960
+    opciones["use_doc_orientation_classify"] = False
+    opciones["use_doc_unwarping"] = False
+    opciones["use_textline_orientation"] = False
+    opciones["enable_mkldnn"] = False
+    return opciones
+
+
 class MotorPaddle(MotorHTR):
     nombre = "paddleocr"
-    _ocr = None
+    _herramienta = None
 
     def disponible(self):
         _cargar_torch_primero()
@@ -25,22 +38,19 @@ class MotorPaddle(MotorHTR):
         return True, ""
 
     def reconocer(self, ruta):
-        modelo = self._cargar_modelo()
+        herramienta = self._cargar_herramienta()
         inicio = time.perf_counter()
-        datos = modelo.predict(str(ruta))[0]
+        datos = herramienta.predict(str(ruta))[0]
         textos = datos["rec_texts"]
         rectangulos = datos["rec_boxes"]
         confianzas = datos["rec_scores"]
         cajas = []
         for k in range(len(textos)):
             rectangulo = rectangulos[k]
-            caja = {
-                "texto": textos[k],
-                "x": int(rectangulo[0]),
-                "arriba": int(rectangulo[1]),
-                "abajo": int(rectangulo[3]),
-                "confianza": float(confianzas[k]) * 100,
-            }
+            caja = {"texto": textos[k], "x": int(rectangulo[0])}
+            caja["arriba"] = int(rectangulo[1])
+            caja["abajo"] = int(rectangulo[3])
+            caja["confianza"] = float(confianzas[k]) * 100
             cajas.append(caja)
         lineas = self._agrupar_lineas(cajas)
         textos_lineas = []
@@ -51,22 +61,13 @@ class MotorPaddle(MotorHTR):
         return Resultado(self.nombre, texto, lineas, segundos)
 
     @classmethod
-    def _cargar_modelo(cls):
-        if cls._ocr is None:
+    def _cargar_herramienta(cls):
+        if cls._herramienta is None:
             _cargar_torch_primero()
             from paddleocr import PaddleOCR
 
-            cls._ocr = PaddleOCR(
-                text_detection_model_name="PP-OCRv6_small_det",
-                text_recognition_model_name="PP-OCRv6_small_rec",
-                text_det_limit_type="max",
-                text_det_limit_side_len=960,
-                use_doc_orientation_classify=False,
-                use_doc_unwarping=False,
-                use_textline_orientation=False,
-                enable_mkldnn=False,
-            )
-        return cls._ocr
+            cls._herramienta = PaddleOCR(**_opciones())
+        return cls._herramienta
 
     def _agrupar_lineas(self, cajas):
         cajas = sorted(cajas, key=self._centro)
@@ -95,7 +96,7 @@ class MotorPaddle(MotorHTR):
         arriba = fila[0]["arriba"]
         for caja in fila:
             textos.append(caja["texto"])
-            suma_confianza = suma_confianza + caja["confianza"]
+            suma_confianza += caja["confianza"]
             arriba = min(arriba, caja["arriba"])
         texto = " ".join(textos)
         confianza = suma_confianza / len(fila)

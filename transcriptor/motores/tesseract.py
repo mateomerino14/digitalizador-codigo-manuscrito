@@ -1,7 +1,6 @@
 import shutil
 import time
-
-from comun.modelos import Linea, Resultado
+from comun.resultados import Linea, Resultado
 from transcriptor.motores.base import MotorHTR
 
 
@@ -22,25 +21,45 @@ class MotorTesseract(MotorHTR):
         from PIL import Image
 
         inicio = time.perf_counter()
-        datos = pytesseract.image_to_data(
-            Image.open(ruta), output_type=pytesseract.Output.DICT
-        )
+        imagen = Image.open(ruta)
+        formato = pytesseract.Output.DICT
+        datos = pytesseract.image_to_data(imagen, output_type=formato)
         lineas = self._agrupar_lineas(datos)
-        texto = "\n".join(linea.texto for linea in lineas)
-        return Resultado(self.nombre, texto, lineas, time.perf_counter() - inicio)
+        textos = []
+        for linea in lineas:
+            textos.append(linea.texto)
+        texto = "\n".join(textos)
+        segundos = time.perf_counter() - inicio
+        return Resultado(self.nombre, texto, lineas, segundos)
 
     def _agrupar_lineas(self, datos):
         grupos = {}
-        for i, palabra in enumerate(datos["text"]):
-            if not palabra.strip():
+        for i in range(len(datos["text"])):
+            if datos["text"][i].strip() == "":
                 continue
             clave = (datos["block_num"][i], datos["par_num"][i], datos["line_num"][i])
-            grupos.setdefault(clave, []).append(i)
+            if clave not in grupos:
+                grupos[clave] = []
+            grupos[clave].append(i)
         lineas = []
         for indices in grupos.values():
-            texto = " ".join(datos["text"][i] for i in indices)
-            x = min(datos["left"][i] for i in indices)
-            y = min(datos["top"][i] for i in indices)
-            confianza = sum(float(datos["conf"][i]) for i in indices) / len(indices)
-            lineas.append(Linea(texto, x, y, confianza))
-        return sorted(lineas, key=lambda linea: linea.y)
+            lineas.append(self._unir_grupo(datos, indices))
+        lineas.sort(key=self._altura)
+        return lineas
+
+    def _unir_grupo(self, datos, indices):
+        palabras = []
+        izquierdas = []
+        alturas = []
+        suma_confianza = 0
+        for i in indices:
+            palabras.append(datos["text"][i])
+            izquierdas.append(datos["left"][i])
+            alturas.append(datos["top"][i])
+            suma_confianza += float(datos["conf"][i])
+        texto = " ".join(palabras)
+        confianza = suma_confianza / len(indices)
+        return Linea(texto, min(izquierdas), min(alturas), confianza)
+
+    def _altura(self, linea):
+        return linea.y

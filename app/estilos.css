@@ -1,0 +1,259 @@
+#MainMenu,
+footer,
+[data-testid="stMainMenu"],
+[data-testid="stAppDeployButton"],
+[data-testid="stToolbarActions"],
+[data-testid="stStatusWidget"],
+[data-testid="stFileUploaderDropzoneInstructions"] {
+    display: none;
+}
+
+[data-testid="stExpandSidebarButton"] {
+    visibility: visible;
+    color: #1f4e8c;
+}
+
+textarea {
+    font-family: "Source Code Pro", monospace !important;
+}
+
+.encabezado {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 4px 0 14px;
+    border-bottom: 1px solid #e3e7ee;
+    margin-bottom: 8px;
+}
+
+.logo {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background: #1f4e8c;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "Source Code Pro", monospace;
+    font-weight: 600;
+    font-size: 18px;
+}
+
+.titulo {
+    font-size: 26px;
+    font-weight: 600;
+    color: #1f2933;
+    line-height: 1.2;
+}
+
+.subtitulo {
+    font-size: 14px;
+    color: #6b7785;
+}
+
+.tarjetas {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin: 10px 0 14px;
+}
+
+.tarjeta {
+    background: #f3f5f8;
+    border-radius: 10px;
+    padding: 12px 16px;
+}
+
+.tarjeta .rotulo {
+    font-size: 13px;
+    color: #6b7785;
+}
+
+.tarjeta .valor {
+    font-size: 26px;
+    font-weight: 600;
+    color: #1f2933;
+}
+
+.leyenda {
+    display: flex;
+    gap: 8px;
+    margin: 4px 0 10px;
+    font-size: 13px;
+}
+
+.chip {
+    padding: 3px 10px;
+    border-radius: 8px;
+}
+
+.chip-ok {
+    background: #c8f0d0;
+    color: #1d6b37;
+}
+
+.chip-revisar {
+    background: #fff3cd;
+    color: #8a5a00;
+}
+
+.vacio {
+    border: 1px dashed #c5ccd6;
+    border-radius: 12px;
+    padding: 28px 32px;
+    color: #4a5563;
+    background: #fafbfc;
+}
+
+.vacio h3 {
+    margin: 0 0 8px;
+    font-size: 20px;
+    color: #1f2933;
+}
+
+.vacio li {
+    margin: 4px 0;
+}
+
+[data-testid="stFileChip"] {
+    align-items: center;
+    width: 100%;
+}
+
+[data-testid="stFileChip"] > div:first-child {
+    background: #1f4e8c;
+}
+
+[data-testid="stFileChipDeleteBtn"] {
+    align-self: center;
+    margin-left: auto;
+}
+
+[data-testid="stFileChipDeleteBtn"] svg {
+    display: none;
+}
+
+[data-testid="stFileChipDeleteBtn"] button {
+    width: 30px;
+    height: 30px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236B7785' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 7h16M10 11v6M14 11v6M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2l1-12M9 7V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3'/%3E%3C/svg%3E")
+        center / 20px no-repeat;
+}
+
+[data-testid="stFileUploaderDropzone"] [data-testid="stBaseButton-borderlessIcon"] {
+    display: none;
+}
+
+[data-testid="stDownloadButton"] {
+    margin-top: 4px;
+}
+
+.progreso {
+    border: 1px solid #e3e7ee;
+    border-radius: 12px;
+    padding: 22px 26px;
+    max-width: 640px;
+    margin: 24px auto;
+    background: #fafbfc;
+}
+
+.progreso-titulo {
+    display: flex;
+    justify-content: space-between;
+    font-size: 18px;
+    font-weight: 600;
+    color: #1f2933;
+}
+
+.progreso-titulo span {
+    color: #1f4e8c;
+}
+
+.barra {
+    height: 8px;
+    background: #e3e7ee;
+    border-radius: 4px;
+    margin: 12px 0 6px;
+    overflow: hidden;
+}
+
+.barra div {
+    height: 100%;
+    background: #1f4e8c;
+    transition: width 0.4s ease;
+}
+
+.archivo {
+    font-size: 13px;
+    color: #6b7785;
+    margin-bottom: 12px;
+}
+
+.etapa {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 0;
+    color: #9aa3ae;
+    font-size: 15px;
+}
+
+.etapa.hecha {
+    color: #2e7d4f;
+}
+
+.etapa.actual {
+    color: #1f4e8c;
+    font-weight: 600;
+}
+
+.icono {
+    width: 18px;
+    height: 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.girando {
+    border: 2px solid #c9d6ea;
+    border-top-color: #1f4e8c;
+    border-radius: 50%;
+    animation: girar 0.8s linear infinite;
+}
+
+@keyframes girar {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.codigo {
+    font-family: "Source Code Pro", monospace;
+    font-size: 14px;
+    line-height: 1.5;
+    background: #f6f8fa;
+    padding: 12px;
+    border-radius: 6px;
+    white-space: pre;
+    overflow-x: auto;
+}
+
+.codigo .baja {
+    background: #fff3cd;
+}
+
+.codigo .aviso {
+    color: #9a6b00;
+}
+
+.codigo .cambio {
+    background: #c8f0d0;
+    font-weight: bold;
+}
+
+.codigo .numero {
+    color: #999999;
+    user-select: none;
+}

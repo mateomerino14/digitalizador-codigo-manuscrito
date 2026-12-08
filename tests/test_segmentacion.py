@@ -1,5 +1,4 @@
 from PIL import Image, ImageDraw
-
 from transcriptor.segmentacion import segmentar_lineas
 
 

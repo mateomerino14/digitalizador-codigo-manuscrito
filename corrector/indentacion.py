@@ -3,6 +3,18 @@ APERTURA = {"python": ":", "java": "{"}
 TOLERANCIA_SIN_SALTOS = 20
 
 
+def _tolerancia(lineas):
+    saltos = []
+    for k in range(1, len(lineas)):
+        salto = lineas[k].y - lineas[k - 1].y
+        if salto > 0:
+            saltos.append(salto)
+    if len(saltos) == 0:
+        return TOLERANCIA_SIN_SALTOS
+    saltos.sort()
+    return saltos[len(saltos) // 2] / 2
+
+
 def niveles(lineas, lenguaje):
     if len(lineas) == 0:
         return []
@@ -32,15 +44,3 @@ def indentar(lineas, lenguaje):
     for linea, nivel in zip(lineas, niveles(lineas, lenguaje)):
         textos.append(ESPACIOS * nivel + linea.texto.strip())
     return "\n".join(textos)
-
-
-def _tolerancia(lineas):
-    saltos = []
-    for k in range(1, len(lineas)):
-        salto = lineas[k].y - lineas[k - 1].y
-        if salto > 0:
-            saltos.append(salto)
-    if len(saltos) == 0:
-        return TOLERANCIA_SIN_SALTOS
-    saltos.sort()
-    return saltos[len(saltos) // 2] / 2

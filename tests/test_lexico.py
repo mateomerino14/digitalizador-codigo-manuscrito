@@ -155,3 +155,10 @@ def test_une_guiones_de_nombres():
     assert corregido == "def es_primo(n):\n    pass\nif es_primo(7):\n    x = a-b"
     texto, _ = corregir_texto("move\u2014beeper()", "python")
     assert texto == "move_beeper()"
+
+
+def test_respeta_codigo_java_correcto():
+    texto = "for (int d : datos) {\n    System.out.println(Arrays.toString(v));\n}"
+    corregido, cambios = corregir_texto(texto, "java")
+    assert corregido == texto
+    assert cambios == []

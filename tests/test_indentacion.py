@@ -1,4 +1,4 @@
-from comun.modelos import Linea, Resultado
+from comun.resultados import Linea, Resultado
 from corrector.indentacion import indentar, niveles
 from corrector.servicio import corregir
 

@@ -1,5 +1,4 @@
 from PIL import Image, ImageDraw
-
 from transcriptor.preprocesamiento import (
     angulo_inclinacion,
     enderezar,

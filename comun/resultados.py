@@ -1,6 +1,6 @@
 from dataclasses import dataclass, field
 
-# Moldes de datos para normalizar los resultados de cada reconocedor
+# Lo que devuelve cada motor al reconocer una imagen
 
 
 @dataclass

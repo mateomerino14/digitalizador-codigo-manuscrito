@@ -1,39 +1,39 @@
 import statistics
-
 from evaluador.metricas import cer
 from piloto import PILOTO, normalizar, referencia_de
 from transcriptor import servicio
-from transcriptor.motores.paddle import MotorPaddle, _cargar_torch_primero
+from transcriptor.motores.paddle import MotorPaddle
 
 IMAGENES = ["py-03", "py-06", "py-09", "py-12", "py-18"]
-BASE = {
-    "use_doc_orientation_classify": False,
-    "use_doc_unwarping": False,
-    "use_textline_orientation": False,
-    "enable_mkldnn": False,
-}
-CONFIGURACIONES = {
-    "medium": {},
-    "medium y limite 960": {
-        "text_det_limit_type": "max",
-        "text_det_limit_side_len": 960,
-    },
-    "small y limite 960": {
-        "text_detection_model_name": "PP-OCRv6_small_det",
-        "text_recognition_model_name": "PP-OCRv6_small_rec",
-        "text_det_limit_type": "max",
-        "text_det_limit_side_len": 960,
-    },
-}
+CONFIGURACIONES = [("medium", False), ("medium", True), ("small", True)]
 
 
-def preparar_motor(extra):
-    _cargar_torch_primero()
+def opciones(modelo, limite):
+    opciones = {}
+    opciones["use_doc_orientation_classify"] = False
+    opciones["use_doc_unwarping"] = False
+    opciones["use_textline_orientation"] = False
+    opciones["enable_mkldnn"] = False
+    if modelo == "small":
+        opciones["text_detection_model_name"] = "PP-OCRv6_small_det"
+        opciones["text_recognition_model_name"] = "PP-OCRv6_small_rec"
+    if limite:
+        opciones["text_det_limit_type"] = "max"
+        opciones["text_det_limit_side_len"] = 960
+    return opciones
+
+
+def nombre_configuracion(modelo, limite):
+    if limite:
+        return modelo + " y limite 960"
+    return modelo
+
+
+def preparar_herramienta(modelo, limite):
+    MotorPaddle().disponible()
     from paddleocr import PaddleOCR
 
-    parametros = dict(BASE)
-    parametros.update(extra)
-    MotorPaddle._ocr = PaddleOCR(**parametros)
+    MotorPaddle._herramienta = PaddleOCR(**opciones(modelo, limite))
 
 
 def medir():
@@ -51,10 +51,11 @@ def medir():
 
 def main():
     resumen = []
-    for nombre, extra in CONFIGURACIONES.items():
+    for modelo, limite in CONFIGURACIONES:
+        nombre = nombre_configuracion(modelo, limite)
         print(nombre)
         try:
-            preparar_motor(extra)
+            preparar_herramienta(modelo, limite)
             cer_medio, seg_medio = medir()
         except Exception as error:
             print(f"  error: {error}")

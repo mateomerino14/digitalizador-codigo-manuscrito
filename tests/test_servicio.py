@@ -1,7 +1,6 @@
 import pytest
 from PIL import Image
-
-from comun.modelos import Resultado
+from comun.resultados import Resultado
 from transcriptor import servicio
 from transcriptor.motores.base import MotorHTR
 
@@ -63,3 +62,15 @@ def test_imagen_inexistente(motores, tmp_path):
 def test_motor_apagado(motores, imagen):
     with pytest.raises(RuntimeError):
         servicio.reconocer(imagen, "apagado")
+
+
+def test_avisa_cada_etapa(motores, imagen):
+    etapas = []
+    servicio.reconocer(imagen, "falso", True, etapas.append)
+    assert len(etapas) == 3
+    assert etapas[-1] == "Reconociendo el texto"
+
+
+def test_motor_incompleto():
+    with pytest.raises(TypeError):
+        MotorHTR()
